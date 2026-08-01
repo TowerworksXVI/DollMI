@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DollMI.App/DollMI.App.csproj" />
+    <Project Path="src/DollMI.Core/DollMI.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DollMI.Core.Tests/DollMI.Core.Tests.csproj" />
+  </Folder>
+</Solution>

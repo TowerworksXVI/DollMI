@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    DollMI.Core — the app's UI-free half: where the game is, where the bundled 3DMigoto host is, and the
+    library of mod folders in the host's Mods\. It links no other app's assembly and references no package:
+    everything it does is filesystem, text, and the .NET base library.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The library swap is internal; the test assembly drives its kill points directly. -->
+    <InternalsVisibleTo Include="DollMI.Core.Tests" />
+  </ItemGroup>
+</Project>
