@@ -10,7 +10,7 @@ namespace DollMI.Core.Apply;
 public static class GameBusy
 {
     /// <summary>The steer appended to a sharing-violation failure.</summary>
-    public const string Steer = "The game appears to be running — close it and try again.";
+    public static string Steer => CoreStrings.GameBusySteer;
 
     /// <summary>True when <paramref name="e"/> — or any exception it wraps — is a Windows sharing/lock
     /// violation, the signature of a file held open by the running game.</summary>

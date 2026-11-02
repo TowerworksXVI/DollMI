@@ -16,9 +16,10 @@ public readonly record struct HostHealth(bool LoaderPresent, bool DllPresent, bo
     bool HookPresent);
 
 /// <summary>
-/// The 3DMigoto host this app ships with itself: a fixed folder beside the exe, never configured and never
-/// rewritten. The ini targets the game by process NAME, so nothing here is templated per install — the only
-/// write this app makes under the host folder is creating <c>Mods\</c>.
+/// The 3DMigoto host this app ships with itself: a fixed folder beside the exe. The ini targets the game by
+/// process NAME, so nothing here is templated per install. The writes this app makes under the host folder
+/// are creating <c>Mods\</c> and <see cref="Apply"/>, which rewrites the few ini keys
+/// <see cref="HostSettings"/> owns and nothing else.
 ///
 /// <para>The paths anchor at <see cref="LoaderPaths.DurableRoot"/>, the folder holding the exe. In the packed
 /// release layout the assemblies sit under <c>app\</c> while the host sits at the root the user sees, so
@@ -75,6 +76,37 @@ public static class MigotoHost
             DllPresent: Exists(Path.Combine(hostDir, DllName)),
             IniPresent: Exists(Path.Combine(hostDir, MigotoIni.FileName)),
             HookPresent: MigotoIni.Read(loader).HasTextureHook);
+    }
+
+    /// <summary>The host's own ini.</summary>
+    public static string IniPath => Path.Combine(HostDir, MigotoIni.FileName);
+
+    /// <summary>Write <paramref name="settings"/> into the host's ini: the owned keys replaced, everything
+    /// else carried through. Null on success, else what went wrong in plain language. Same-dir temp + replace,
+    /// so a torn write never leaves the host half-configured. A missing ini is reported, not created — the
+    /// settings are three keys, not a configuration, and a host with no ini is a broken extract the health
+    /// line already names.</summary>
+    public static string? Apply(HostSettings settings) => ApplyAt(IniPath, settings);
+
+    /// <summary>The <see cref="Apply"/> rule against an explicit ini — the seam the tests drive.</summary>
+    internal static string? ApplyAt(string iniPath, HostSettings settings)
+    {
+        string tmp = iniPath + ".tmp";
+        try
+        {
+            if (!File.Exists(iniPath)) return CoreStrings.HostIniMissing(iniPath);
+            string before = File.ReadAllText(iniPath);
+            string after = settings.ApplyTo(before);
+            if (after == before) return null;
+            File.WriteAllText(tmp, after);
+            File.Move(tmp, iniPath, overwrite: true);
+            return null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            try { if (File.Exists(tmp)) File.Delete(tmp); } catch { /* best-effort temp cleanup */ }
+            return CoreStrings.HostIniWriteFailed(e.Message);
+        }
     }
 
     private static bool Exists(string path)

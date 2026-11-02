@@ -44,7 +44,7 @@ public static class GameLocator
     /// a typed path.</summary>
     public static (string? Dir, string? Problem) ValidateDetailed(string? path)
     {
-        if (string.IsNullOrWhiteSpace(path)) return (null, "No folder given.");
+        if (string.IsNullOrWhiteSpace(path)) return (null, CoreStrings.LocateNoFolder);
         var literal = ResolveLiteral(path);
         if (literal.Dir is not null) return literal;
         // A decoded pick is tried ONLY when the path as-given failed, and used ONLY if it resolves — so a plain
@@ -73,8 +73,8 @@ public static class GameLocator
             if (IsGameRoot(full)) return (full, null);
         }
         return (null, anyExisted
-            ? "That folder isn't a GIRLS' FRONTLINE 2 EXILIUM install. Pick the folder holding GF2_Exilium.exe."
-            : "That folder doesn't exist. Pick the folder holding GF2_Exilium.exe.");
+            ? CoreStrings.LocateNotGameFolder
+            : CoreStrings.LocateFolderMissing);
     }
 
     /// <summary>True when <paramref name="dir"/> is the game's own root: the program file and the data folder

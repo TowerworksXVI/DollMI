@@ -57,19 +57,19 @@ public partial class MainWindowViewModel
     /// <summary>The status bar's health readout: what the bundled host is missing, if anything. The glyph
     /// carries severity, so the text is the detail.</summary>
     public string HealthText =>
-        !_host.LoaderPresent || !_host.DllPresent ? "✗ 3DMigoto files missing · reinstall DollMI"
-        : !_host.IniPresent ? "✗ 3DMigoto config missing · reinstall DollMI"
-        : !_host.HookPresent ? "⚠ 3DMigoto hook not set · mods may not load"
-        : "✓ 3DMigoto ready";
+        !_host.LoaderPresent || !_host.DllPresent ? Strings.HealthFilesMissing
+        : !_host.IniPresent ? Strings.HealthConfigMissing
+        : !_host.HookPresent ? Strings.HealthHookNotSet
+        : Strings.HealthReady;
 
     /// <summary>What the launch is doing, or why it failed. Its own channel beside the button: the toast
     /// carries the library's own messages, which a launch must not overwrite.</summary>
     [ObservableProperty] private StatusFacet _launchStatus = StatusFacet.None;
 
-    /// <summary>Rides every terminal launch failure short of the game's own start: which stage failed says
-    /// nothing about whether the game came up, and the header shows the label alone. "Game didn't launch"
+    /// <summary>Every terminal launch failure short of the game's own start carries this: which stage failed
+    /// says nothing about whether the game came up, and the header shows the label alone. "Game didn't launch"
     /// already says it and takes none.</summary>
-    private const string NotLaunched = " · game not launched";
+    private static string NotLaunched(string label) => Strings.LaunchNotLaunched(label);
 
     /// <summary>A launch is in flight — the button stays off until it finishes, so a second click can't
     /// start a second loader (3DMigoto refuses one anyway, with its own error).</summary>
@@ -80,7 +80,7 @@ public partial class MainWindowViewModel
     /// <summary>Why the Launch action is off while a watch follows a live game. 3DMigoto hooks the game as it
     /// starts and cannot attach to one already up, so a second launch behind this one has nothing to
     /// offer.</summary>
-    internal const string GameAlreadyRunning = "The game is already running.";
+    internal static string GameAlreadyRunning => Strings.LaunchGateGameRunning;
 
     /// <summary>Why the Launch action is off, or null when it can run. A game this app is watching outranks
     /// the configuration gates: those describe what a launch would need, and this one is why there is nothing
@@ -126,8 +126,7 @@ public partial class MainWindowViewModel
         string gameDir = _paths.GameDir;
         if (await Task.Run(() => GameLauncher.Resolve(gameDir)) is not { } plan)
         {
-            LaunchStatus = StatusFacet.Bad($"No game executable{NotLaunched}",
-                $"No game executable under {gameDir}. Set the game folder in Settings.");
+            LaunchStatus = StatusFacet.Bad(NotLaunched(Strings.LaunchNoExe), Strings.LaunchNoExeDetail(gameDir));
             return;
         }
 
@@ -135,7 +134,7 @@ public partial class MainWindowViewModel
         Process? migoto = null;
         try
         {
-            LaunchStatus = StatusFacet.Loading("Starting 3DMigoto…");
+            LaunchStatus = StatusFacet.Loading(Strings.LaunchStartingMigoto);
             // Read before anything starts: it decides whether this launch starts the game at all, and with
             // it WHEN the game's pids have to be read. A host that starts the game itself can have it up
             // before the warmup ends, so the snapshot the watch measures against is taken here — after the
@@ -157,7 +156,7 @@ public partial class MainWindowViewModel
             // is accepted here as a loader; without it, a live loader process is a working one.
             if (before.Count > 0)
             {
-                LaunchStatus = StatusFacet.Loading("3DMigoto already running. Warming up…");
+                LaunchStatus = StatusFacet.Loading(Strings.LaunchMigotoAlreadyRunning);
                 proof = LoaderProof.AlreadyRunning;
             }
             else
@@ -176,30 +175,30 @@ public partial class MainWindowViewModel
                 }
                 catch (Exception e)
                 {
-                    LaunchStatus = StatusFacet.Bad($"3DMigoto didn't start{NotLaunched}", $"{loader} · {e.Message}");
+                    LaunchStatus = StatusFacet.Bad(NotLaunched(Strings.LaunchMigotoDidntStart), $"{loader} · {e.Message}");
                     return;
                 }
 
                 LaunchStatus = StatusFacet.Loading(stubIsLoader
-                    ? "Starting 3DMigoto…"
-                    : "Waiting for the Windows permission prompt…");
+                    ? Strings.LaunchStartingMigoto
+                    : Strings.LaunchWaitingPermission);
                 switch (await WaitForLoaderAsync(loaderName, migoto, before, stubIsLoader))
                 {
                     case LoaderWait.Stopped:
                         // 3DMigoto hooks the game as it starts, so no loader up means the game would come up
                         // unmodded. Say so instead of launching it.
                         KillStartedProcess(migoto);
-                        LaunchStatus = StatusFacet.Bad($"3DMigoto stopped{NotLaunched}",
-                            "Closed before the game started. The game was not launched.");
+                        LaunchStatus = StatusFacet.Bad(NotLaunched(Strings.LaunchMigotoStopped),
+                            Strings.LaunchMigotoStoppedDetail);
                         return;
                     case LoaderWait.NotElevated:
                         KillStartedProcess(migoto);
-                        LaunchStatus = StatusFacet.Bad($"3DMigoto didn't elevate{NotLaunched}",
-                            "The Windows permission prompt went unanswered. The game was not launched.");
+                        LaunchStatus = StatusFacet.Bad(NotLaunched(Strings.LaunchMigotoNotElevated),
+                            Strings.LaunchMigotoNotElevatedDetail);
                         return;
                 }
 
-                LaunchStatus = StatusFacet.Loading("3DMigoto is up. Warming up…");
+                LaunchStatus = StatusFacet.Loading(Strings.LaunchMigotoUp);
                 // The proof is the launch MODE, not whichever Ready rule happened to fire first: when the
                 // started process is itself a loader, so is any successor under its name (a copy that forks
                 // and exits, or quits as a duplicate beside a survivor), and the re-check accepts either.
@@ -218,8 +217,8 @@ public partial class MainWindowViewModel
                     migoto is null || StartedHandleAlive(migoto)))
             {
                 KillStartedProcess(migoto);
-                LaunchStatus = StatusFacet.Bad($"3DMigoto stopped{NotLaunched}",
-                    "Closed before the game started. The game was not launched.");
+                LaunchStatus = StatusFacet.Bad(NotLaunched(Strings.LaunchMigotoStopped),
+                    Strings.LaunchMigotoStoppedDetail);
                 return;
             }
 
@@ -236,7 +235,7 @@ public partial class MainWindowViewModel
             }
             else
             {
-                LaunchStatus = StatusFacet.Loading("Launching the game…");
+                LaunchStatus = StatusFacet.Loading(Strings.LaunchLaunchingGame);
                 // The game's pids as they stand BEFORE the start, so a copy that was already up cannot pass
                 // for the one this launch brings. Read here rather than at the entry: the loader wait sits
                 // between, and a game started during it is not this launch's.
@@ -248,12 +247,12 @@ public partial class MainWindowViewModel
                 }
                 catch (Exception e)
                 {
-                    LaunchStatus = StatusFacet.Bad("Game didn't launch", $"{plan.Target} · {e.Message}");
+                    LaunchStatus = StatusFacet.Bad(Strings.LaunchGameDidntLaunch, $"{plan.Target} · {e.Message}");
                     return;
                 }
                 launched = plan.Note is { } note
-                    ? StatusFacet.Warn("Game launched", note)
-                    : StatusFacet.Good("Game launched");
+                    ? StatusFacet.Warn(Strings.LaunchGameLaunched, note)
+                    : StatusFacet.Good(Strings.LaunchGameLaunched);
             }
             LaunchStatus = launched;
             // The start hands back no game process — through Steam it is the client's, and a host that
@@ -281,17 +280,14 @@ public partial class MainWindowViewModel
     /// loader, and the game is on its way from somewhere the app doesn't drive. The label says the state
     /// rather than claiming a start this app didn't make; the detail says why nothing else is coming, so the
     /// wait doesn't read as the button having done half its job.</summary>
-    internal static StatusFacet LoaderStartsGameLine => StatusFacet.Good("3DMigoto is starting the game")
-        with { Detail = "This 3DMigoto starts the game itself, so DollMI didn't start a second copy." };
+    internal static StatusFacet LoaderStartsGameLine => StatusFacet.Good(Strings.LaunchLoaderStartsGame)
+        with { Detail = Strings.LaunchLoaderStartsGameDetail };
 
     /// <summary>What the launch reports when the whole sequence had nothing left to do: a host that starts
     /// the game itself was already up, and the game it started is already running. Saying it is STARTING
     /// would promise something no one is going to do.</summary>
-    internal static StatusFacet GameAlreadyStartedLine => StatusFacet.Good("Game is already running")
-        with
-        {
-            Detail = "This 3DMigoto starts the game itself and was already running, so both were already up.",
-        };
+    internal static StatusFacet GameAlreadyStartedLine => StatusFacet.Good(Strings.LaunchGameAlreadyRunning)
+        with { Detail = Strings.LaunchGameAlreadyRunningDetail };
 
     /// <summary>Whether a launch behind a host that starts the game itself has anything left to start. The
     /// two readings are taken BEFORE anything is started: a loader that was already up had already had its

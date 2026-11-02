@@ -6,9 +6,9 @@ namespace DollMI.App.ViewModels;
 /// the app, so the only way any of it can be missing is a broken install, and the remedy says so.</summary>
 public static class LaunchGate
 {
-    public const string NoGame = "Game not located. Use Locate game…";
-    public const string NoLoader = "3DMigoto files missing. Reinstall DollMI.";
-    public const string Ready = "Start 3DMigoto, then the game.";
+    public static string NoGame => Strings.LaunchGateNoGame;
+    public static string NoLoader => Strings.LaunchGateNoLoader;
+    public static string Ready => Strings.LaunchGateReady;
 
     /// <summary>The blocking reason, or null when Launch can run. ORDERED by what has to be settled first:
     /// the game, then the host. <paramref name="hostReady"/> is the caller's disk read, so this stays pure —

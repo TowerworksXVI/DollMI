@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArchiveEmptyEntryName" xml:space="preserve">
+    <value>empty entry name</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · budget: short</comment>
+  </data>
+  <data name="ArchiveInvalidZip" xml:space="preserve">
+    <value>not a valid zip archive: {0}</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=the reader's reason · budget: sentence</comment>
+  </data>
+  <data name="ArchiveKindUnsupported" xml:space="preserve">
+    <value>{0} archives aren't supported. Re-save the mod as a .zip.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=archive format, such as RAR or 7z · budget: sentence</comment>
+  </data>
+  <data name="ArchiveSuspiciousRatio" xml:space="preserve">
+    <value>suspicious compression ratio in '{0}' (possible zip bomb)</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=entry path · budget: sentence</comment>
+  </data>
+  <data name="ArchiveSymlink" xml:space="preserve">
+    <value>symlink entries are not allowed: {0}</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=entry path · budget: sentence</comment>
+  </data>
+  <data name="ArchiveTooLarge" xml:space="preserve">
+    <value>package exceeds {0} MB uncompressed (possible zip bomb)</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=size limit in megabytes · budget: sentence</comment>
+  </data>
+  <data name="ArchiveTooManyEntries" xml:space="preserve">
+    <value>too many entries ({0} &gt; {1}); possible zip bomb</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=entry count; {1}=entry limit · budget: sentence</comment>
+  </data>
+  <data name="ArchiveZipSlip" xml:space="preserve">
+    <value>entry path escapes the package directory (zip-slip): {0}</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=entry path · budget: sentence</comment>
+  </data>
+  <data name="DatesSaveFailed" xml:space="preserve">
+    <value>Couldn't save when each mod was added to '{0}': {1} The Recently added order lasts until DollMI closes. Make the DollMI folder writable to keep it.</value>
+    <comment>surface: error · where: toast, after the library's added dates failed to save · params: {0}=file path; {1}=the system's reason · budget: paragraph</comment>
+  </data>
+  <data name="GameBusySteer" xml:space="preserve">
+    <value>The game appears to be running — close it and try again.</value>
+    <comment>surface: error · where: toast, after a failed rename or delete whose folder is held open · budget: sentence</comment>
+  </data>
+  <data name="GpuFileMissing" xml:space="preserve">
+    <value>The game's {0} file wasn't found in the game folder.</value>
+    <comment>surface: note · where: Settings window GPU skinning card note, and the mod details drawer · params: {0}=file name · budget: sentence</comment>
+  </data>
+  <data name="GpuFileUnrecognized" xml:space="preserve">
+    <value>the game's settings file isn't one DollMI recognizes</value>
+    <comment>surface: error · where: GPU skinning problem, a clause inside a sentence · budget: sentence</comment>
+  </data>
+  <data name="GpuNoGameFolder" xml:space="preserve">
+    <value>No game folder is set. Set it in Settings.</value>
+    <comment>surface: note · where: Settings window GPU skinning card note, and the mod details drawer · budget: sentence</comment>
+  </data>
+  <data name="GpuReadFailed" xml:space="preserve">
+    <value>Couldn't read the game's {0} file: {1}</value>
+    <comment>surface: note · where: Settings window GPU skinning card note, and the mod details drawer · params: {0}=file name; {1}=the system's reason · budget: sentence</comment>
+  </data>
+  <data name="GpuSetBackupFailed" xml:space="preserve">
+    <value>Couldn't {0} GPU skinning: couldn't back up the game's {1} file to '{2}'. {3} Nothing was changed.</value>
+    <comment>surface: error · where: toast, after GPU skinning failed to change · params: {0}=turn on or turn off; {1}=file name; {2}=backup folder path; {3}=the system's reason · budget: paragraph</comment>
+  </data>
+  <data name="GpuSetFileMissing" xml:space="preserve">
+    <value>Couldn't {0} GPU skinning: the game's {1} file wasn't found in the game folder.</value>
+    <comment>surface: error · where: toast, after GPU skinning failed to change · params: {0}=turn on or turn off; {1}=file name · budget: sentence</comment>
+  </data>
+  <data name="GpuSetGameRunning" xml:space="preserve">
+    <value>Cannot {0} GPU skinning while the game is running. Close the game and try again.</value>
+    <comment>surface: error · where: toast, after GPU skinning failed to change · params: {0}=turn on or turn off · budget: sentence</comment>
+  </data>
+  <data name="GpuSetProblem" xml:space="preserve">
+    <value>Couldn't {0} GPU skinning: {1}. Nothing was changed.</value>
+    <comment>surface: error · where: toast, after GPU skinning failed to change · params: {0}=turn on or turn off; {1}=the problem, a clause · budget: sentence</comment>
+  </data>
+  <data name="GpuSetReadFailed" xml:space="preserve">
+    <value>Couldn't {0} GPU skinning: couldn't read the game's {1} file. {2}</value>
+    <comment>surface: error · where: toast, after GPU skinning failed to change · params: {0}=turn on or turn off; {1}=file name; {2}=the system's reason · budget: sentence</comment>
+  </data>
+  <data name="GpuSetUnverified" xml:space="preserve">
+    <value>GPU skinning may not have changed correctly. The file as it was before is saved at '{0}'.</value>
+    <comment>surface: error · where: toast, after GPU skinning changed but the file could not be confirmed · params: {0}=backup file path · budget: sentence</comment>
+  </data>
+  <data name="GpuSetWriteFailed" xml:space="preserve">
+    <value>Couldn't {0} GPU skinning: couldn't write the game's {1} file. {2} Nothing was changed.</value>
+    <comment>surface: error · where: toast, after GPU skinning failed to change · params: {0}=turn on or turn off; {1}=file name; {2}=the system's reason · budget: paragraph</comment>
+  </data>
+  <data name="GpuValueUnexpected" xml:space="preserve">
+    <value>the game's GPU skinning setting holds an unexpected value ({0})</value>
+    <comment>surface: error · where: GPU skinning problem, a clause inside a sentence · params: {0}=the byte value read · budget: sentence</comment>
+  </data>
+  <data name="GpuVerbTurnOff" xml:space="preserve">
+    <value>turn off</value>
+    <comment>surface: label · where: GPU skinning failure, the action inside a sentence · budget: short</comment>
+  </data>
+  <data name="GpuVerbTurnOn" xml:space="preserve">
+    <value>turn on</value>
+    <comment>surface: label · where: GPU skinning failure, the action inside a sentence · budget: short</comment>
+  </data>
+  <data name="HostIniMissing" xml:space="preserve">
+    <value>3DMigoto's configuration is missing at {0}.</value>
+    <comment>surface: error · where: toast, after 3DMigoto settings could not be applied · params: {0}=file path · budget: sentence</comment>
+  </data>
+  <data name="HostIniWriteFailed" xml:space="preserve">
+    <value>Couldn't write 3DMigoto's configuration ({0}). The setting is not in effect.</value>
+    <comment>surface: error · where: toast, after 3DMigoto settings could not be applied · params: {0}=the system's reason · budget: sentence</comment>
+  </data>
+  <data name="ImportFolderTooLarge" xml:space="preserve">
+    <value>that folder holds more than {0} MB of mod files.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=size limit in megabytes · budget: sentence</comment>
+  </data>
+  <data name="ImportFolderTooManyEntries" xml:space="preserve">
+    <value>that folder holds more than {0} files and folders.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=entry limit · budget: sentence</comment>
+  </data>
+  <data name="ImportNameInLibraryMany" xml:space="preserve">
+    <value>'{0}' is in your library {1} times. Delete all but one, then add it again.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · params: {0}=mod name; {1}=count of copies, two or more · budget: sentence</comment>
+  </data>
+  <data name="ImportNameTaken" xml:space="preserve">
+    <value>'{0}' is already in your library.</value>
+    <comment>surface: error · where: why a mod was not added, when its name is taken · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="ImportNoUsableName" xml:space="preserve">
+    <value>that mod's folder has no usable name.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · budget: sentence</comment>
+  </data>
+  <data name="ImportNothingAtPath" xml:space="preserve">
+    <value>there's nothing at that path to import.</value>
+    <comment>surface: error · where: toast, why a mod was not added, after its name · budget: sentence</comment>
+  </data>
+  <data name="KeyMatchDidYouMean" xml:space="preserve">
+    <value> Did you mean: {0}?</value>
+    <comment>surface: error · where: toast, appended to a not-in-the-library failure · params: {0}=close mod names · budget: sentence</comment>
+  </data>
+  <data name="LaunchDirectNote" xml:space="preserve">
+    <value>Launched the game directly. This is a Steam install but no appmanifest names its folder, so the double-launch fix could not apply.</value>
+    <comment>surface: tooltip · where: header launch line tooltip, after a direct start of a Steam install · budget: paragraph</comment>
+  </data>
+  <data name="LibraryDuplicateFolders" xml:space="preserve">
+    <value>'{0}' maps to {1} folders; delete all but one, then retry: {2}</value>
+    <comment>surface: error · where: toast, why a toggle or delete failed, after the failure · params: {0}=mod name; {1}=count of folders, two or more; {2}=the folders, comma-separated · budget: paragraph</comment>
+  </data>
+  <data name="LibraryNotInLibrary" xml:space="preserve">
+    <value>not in the library: {0}.{1}</value>
+    <comment>surface: error · where: toast, why a toggle or delete failed, after the failure · params: {0}=mod name; {1}=a did-you-mean sentence or nothing · budget: sentence</comment>
+  </data>
+  <data name="LocateFolderMissing" xml:space="preserve">
+    <value>That folder doesn't exist. Pick the folder holding GF2_Exilium.exe.</value>
+    <comment>surface: error · where: Settings window game folder error, and the toast after Locate game · budget: sentence</comment>
+  </data>
+  <data name="LocateNoFolder" xml:space="preserve">
+    <value>No folder given.</value>
+    <comment>surface: error · where: Settings window, game folder error · budget: sentence</comment>
+  </data>
+  <data name="LocateNotGameFolder" xml:space="preserve">
+    <value>That folder isn't a GIRLS' FRONTLINE 2 EXILIUM install. Pick the folder holding GF2_Exilium.exe.</value>
+    <comment>surface: error · where: Settings window game folder error, and the toast after Locate game · budget: sentence</comment>
+  </data>
+  <data name="NameSeparator" xml:space="preserve">
+    <value>, </value>
+    <comment>surface: other · where: between mod names listed inside a sentence · budget: short</comment>
+  </data>
+  <data name="PasteBeforeSection" xml:space="preserve">
+    <value>Line {0} comes before any [section]. Start the text with a [section] line.</value>
+    <comment>surface: error · where: Paste mod window, under the fields · params: {0}=line number · budget: sentence</comment>
+  </data>
+  <data name="PasteEmptySection" xml:space="preserve">
+    <value>Line {0} has an empty section name. Put the name between [ and ].</value>
+    <comment>surface: error · where: Paste mod window, under the fields · params: {0}=line number · budget: sentence</comment>
+  </data>
+  <data name="PasteNeedsName" xml:space="preserve">
+    <value>Give the mod a name.</value>
+    <comment>surface: error · where: Paste mod window, under the fields · budget: sentence</comment>
+  </data>
+  <data name="PasteNeedsText" xml:space="preserve">
+    <value>Paste the mod's ini text.</value>
+    <comment>surface: error · where: Paste mod window, under the fields · budget: sentence</comment>
+  </data>
+  <data name="PasteNoClosingBracket" xml:space="preserve">
+    <value>Line {0} has no closing ]. Add one after the section name.</value>
+    <comment>surface: error · where: Paste mod window, under the fields · params: {0}=line number · budget: sentence</comment>
+  </data>
+  <data name="PasteNoSection" xml:space="preserve">
+    <value>The text has no [section]. Paste the whole ini, from its first [section] line.</value>
+    <comment>surface: error · where: Paste mod window, under the fields · budget: sentence</comment>
+  </data>
+  <data name="SentenceEnd" xml:space="preserve">
+    <value>.</value>
+    <comment>surface: other · where: closes a sentence the code builds from a clause · budget: short</comment>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>couldn't save your settings to '{0}' ({1}). They're set for this session only; make the data folder writable (not full or read-only) for them to stick across launches.</value>
+    <comment>surface: error · where: toast, after a setting that holds for this session only · params: {0}=file path; {1}=the system's reason · budget: paragraph</comment>
+  </data>
+</root>

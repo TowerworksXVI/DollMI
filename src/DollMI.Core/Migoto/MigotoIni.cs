@@ -120,7 +120,7 @@ public static class MigotoIni
     /// <summary>An uncommented <c>key = value</c>'s value, trimmed of an inline comment, or null when the
     /// line is some other key. <c>key</c> must be the WHOLE key: <c>include_recursive</c> is not
     /// <c>include</c>, and reading it as one would walk every installed mod.</summary>
-    private static string? Value(string line, string key)
+    internal static string? Value(string line, string key)
     {
         if (!line.StartsWith(key, StringComparison.OrdinalIgnoreCase)) return null;
         var rest = line[key.Length..].TrimStart();

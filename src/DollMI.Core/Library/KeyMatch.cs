@@ -50,7 +50,7 @@ public static class KeyMatch
     public static string DidYouMean(string typed, IEnumerable<string> candidateKeys)
     {
         var s = Suggest(typed, candidateKeys);
-        return s.Count == 0 ? "" : $" Did you mean: {string.Join(", ", s)}?";
+        return s.Count == 0 ? "" : CoreStrings.KeyMatchDidYouMean(string.Join(CoreStrings.NameSeparator, s));
     }
 
     /// <summary>Levenshtein edit distance (two-row; the mod-key space is tiny).</summary>

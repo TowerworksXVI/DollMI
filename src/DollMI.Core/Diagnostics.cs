@@ -28,7 +28,8 @@ public static class Diagnostics
         public string InstallKind { get; init; } = "not located";
         public bool? Elevated { get; init; }
         /// <summary>Whether the app can write beside its own exe, which is where everything it owns lives —
-        /// the host, the library, the settings. The game folder is never written to.</summary>
+        /// the host, the library, the settings. In the game folder it writes only the GPU skinning setting,
+        /// and only when the user changes it.</summary>
         public bool? DataDirWritable { get; init; }
         /// <summary>What the bundled host has. Its default (nothing present) is the honest reading for a
         /// front-end that couldn't check.</summary>
@@ -36,6 +37,8 @@ public static class Diagnostics
         public IReadOnlyList<ModLine> Mods { get; init; } = Array.Empty<ModLine>();
         /// <summary>The last operation's error text (redacted before it lands in the snapshot), or null.</summary>
         public string? LastError { get; init; }
+        /// <summary>The game's GPU skinning setting as last read.</summary>
+        public GpuSkinningStatus GpuSkinning { get; init; } = new(GpuSkinningState.Unknown, null);
     }
 
     /// <summary>Build the redacted, paste-ready snapshot text.</summary>
@@ -48,6 +51,8 @@ public static class Diagnostics
         sb.AppendLine($"elevated:     {Tri(input.Elevated)}");
         sb.AppendLine($"data dir writable: {Tri(input.DataDirWritable)}");
         sb.AppendLine($"host:         {HostLine(input.Host)}");
+        sb.AppendLine($"gpu skinning: {input.GpuSkinning.State.ToString().ToLowerInvariant()}" +
+                      (input.GpuSkinning.Problem is { } p ? $" ({p})" : ""));
         sb.AppendLine($"mods ({input.Mods.Count}):");
         if (input.Mods.Count == 0)
             sb.AppendLine("  (none)");

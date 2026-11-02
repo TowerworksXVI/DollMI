@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivateButton" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="ActivateFailed" xml:space="preserve">
+    <value>无法启用{0}。{1}</value>
+  </data>
+  <data name="AddModButton" xml:space="preserve">
+    <value>添加Mod…</value>
+  </data>
+  <data name="AddModPickerTitle" xml:space="preserve">
+    <value>添加Mod</value>
+  </data>
+  <data name="AllCharacters" xml:space="preserve">
+    <value>全部角色</value>
+  </data>
+  <data name="AlreadyGone" xml:space="preserve">
+    <value>{0}已经不在Mod库中。</value>
+  </data>
+  <data name="AskGpuHint" xml:space="preserve">
+    <value>如果用其他方式开启GPU蒙皮，请关闭此项。</value>
+  </data>
+  <data name="AskGpuLabel" xml:space="preserve">
+    <value>添加的Mod需要它时询问</value>
+  </data>
+  <data name="BrowseButton" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CantAdd" xml:space="preserve">
+    <value>无法添加{0}。{1}</value>
+  </data>
+  <data name="CharacterFilterTip" xml:space="preserve">
+    <value>只显示一个角色的Mod</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ConfirmOk" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="CopyDiagnosticsButton" xml:space="preserve">
+    <value>复制诊断信息</value>
+  </data>
+  <data name="CouldntDeleteCause" xml:space="preserve">
+    <value>无法删除{0}。{1}</value>
+  </data>
+  <data name="CouldntDeleteFolder" xml:space="preserve">
+    <value>无法删除{0}。无法删除它的文件夹。{1}</value>
+  </data>
+  <data name="DataDirUnwritable" xml:space="preserve">
+    <value>DollMI无法在此处保存设置。请将DollMI文件夹移到可写入的位置，不要放在Program Files中。</value>
+  </data>
+  <data name="DeactivateButton" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="DeactivateFailed" xml:space="preserve">
+    <value>无法禁用{0}。{1}</value>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>要从Mod库删除“{0}”吗？它的文件夹将从磁盘中移除。</value>
+  </data>
+  <data name="DeleteBodyActive" xml:space="preserve">
+    <value>“{0}”已启用。要从Mod库删除它吗？它的文件夹将从磁盘中移除。</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="DeleteCardTip" xml:space="preserve">
+    <value>从Mod库删除此Mod（按住Shift单击可跳过确认）</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>删除Mod</value>
+  </data>
+  <data name="DeletedFromLibrary" xml:space="preserve">
+    <value>已从Mod库删除{0}。</value>
+  </data>
+  <data name="DetailsAuthor" xml:space="preserve">
+    <value>作者：{0}</value>
+  </data>
+  <data name="DetailsTip" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="DetailsVersionPrefix" xml:space="preserve">
+    <value>  ·  v</value>
+  </data>
+  <data name="DismissTip" xml:space="preserve">
+    <value>单击关闭</value>
+  </data>
+  <data name="DrawerDeleteTip" xml:space="preserve">
+    <value>从Mod库删除。</value>
+  </data>
+  <data name="DuplicateLine" xml:space="preserve">
+    <value>位于{0}个Mod库文件夹中。请只保留一个后再使用</value>
+  </data>
+  <data name="DuplicateTooltip" xml:space="preserve">
+    <value>此Mod位于{0}个文件夹中：
+{1}</value>
+  </data>
+  <data name="EmptyLibraryHint" xml:space="preserve">
+    <value>将Mod文件夹或Zip压缩包拖放到窗口任意位置。</value>
+  </data>
+  <data name="GameFolderCard" xml:space="preserve">
+    <value>游戏文件夹</value>
+  </data>
+  <data name="GameFolderSessionOnly" xml:space="preserve">
+    <value>游戏文件夹已在本次运行中设置。{0}</value>
+  </data>
+  <data name="GameFolderWatermark" xml:space="preserve">
+    <value>粘贴游戏文件夹路径，或浏览选择</value>
+  </data>
+  <data name="GameNotFoundStrip" xml:space="preserve">
+    <value>找不到游戏文件夹。启动游戏需要它。</value>
+  </data>
+  <data name="GpuCard" xml:space="preserve">
+    <value>GPU蒙皮</value>
+  </data>
+  <data name="GpuChoiceSessionOnly" xml:space="preserve">
+    <value>GPU蒙皮选项已在本次运行中设置。{0}</value>
+  </data>
+  <data name="GpuDontAskAgain" xml:space="preserve">
+    <value>不再询问</value>
+  </data>
+  <data name="GpuLineOff" xml:space="preserve">
+    <value>⚠ 需要GPU蒙皮，但它已关闭。请在设置中开启。</value>
+  </data>
+  <data name="GpuLineUnknown" xml:space="preserve">
+    <value>⚠ 需要GPU蒙皮。DollMI无法判断它是否已开启。{0}</value>
+  </data>
+  <data name="GpuNoGameFolderToast" xml:space="preserve">
+    <value>无法{0}GPU蒙皮：未设置游戏文件夹。请在设置中设定。</value>
+  </data>
+  <data name="GpuNotNow" xml:space="preserve">
+    <value>暂不</value>
+  </data>
+  <data name="GpuNowOff" xml:space="preserve">
+    <value>GPU蒙皮已关闭。更改将在下次启动游戏时生效。</value>
+  </data>
+  <data name="GpuNowOffSessionOnly" xml:space="preserve">
+    <value>GPU蒙皮已关闭。{0}</value>
+  </data>
+  <data name="GpuNowOn" xml:space="preserve">
+    <value>GPU蒙皮已开启。更改将在下次启动游戏时生效。</value>
+  </data>
+  <data name="GpuNowOnSessionOnly" xml:space="preserve">
+    <value>GPU蒙皮已开启。{0}</value>
+  </data>
+  <data name="GpuPromptMany" xml:space="preserve">
+    <value>{0}个Mod需要GPU蒙皮，但它已关闭：{1}。</value>
+  </data>
+  <data name="GpuPromptOne" xml:space="preserve">
+    <value>“{0}”需要GPU蒙皮，但它已关闭。</value>
+  </data>
+  <data name="GpuPromptQuestion" xml:space="preserve">
+    <value>{0}要开启吗？更改将在下次启动游戏时生效。</value>
+  </data>
+  <data name="GpuPromptTitle" xml:space="preserve">
+    <value>GPU蒙皮</value>
+  </data>
+  <data name="GpuTurnOn" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="GpuTurnedOffOutside" xml:space="preserve">
+    <value>GPU蒙皮在DollMI之外被关闭。游戏更新可能会导致这种情况。</value>
+  </data>
+  <data name="GpuWarningTip" xml:space="preserve">
+    <value>开启GPU蒙皮，或选择不再询问</value>
+  </data>
+  <data name="GpuWarning_One" xml:space="preserve">
+    <value>⚠ GPU蒙皮已关闭，而一个已启用的Mod需要它</value>
+  </data>
+  <data name="GpuWarning_Other" xml:space="preserve">
+    <value>⚠ GPU蒙皮已关闭，而{0}个已启用的Mod需要它</value>
+  </data>
+  <data name="HeaderGameLabel" xml:space="preserve">
+    <value>游戏：</value>
+  </data>
+  <data name="HealthConfigMissing" xml:space="preserve">
+    <value>✗ 缺少3DMigoto配置 · 请重新安装DollMI</value>
+  </data>
+  <data name="HealthFilesMissing" xml:space="preserve">
+    <value>✗ 缺少3DMigoto文件 · 请重新安装DollMI</value>
+  </data>
+  <data name="HealthHookNotSet" xml:space="preserve">
+    <value>⚠ 未设置3DMigoto hook · Mod可能无法加载</value>
+  </data>
+  <data name="HealthReady" xml:space="preserve">
+    <value>✓ 3DMigoto已就绪</value>
+  </data>
+  <data name="HostSettingsApplied" xml:space="preserve">
+    <value>3DMigoto设置已应用。在游戏中按F10使其生效。</value>
+  </data>
+  <data name="HostSettingsSessionOnly" xml:space="preserve">
+    <value>3DMigoto设置已在本次运行中应用。{0}</value>
+  </data>
+  <data name="HuntingHudHint" xml:space="preserve">
+    <value>关闭时，可随时按小键盘0调出。</value>
+  </data>
+  <data name="HuntingHudLabel" xml:space="preserve">
+    <value>启动时显示Hunting界面</value>
+  </data>
+  <data name="ImportAddedCount" xml:space="preserve">
+    <value>已添加{0}个Mod。</value>
+  </data>
+  <data name="ImportAddedNamed" xml:space="preserve">
+    <value>已添加{0}。</value>
+  </data>
+  <data name="ImportFileFailed" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="ImportReplacedCount" xml:space="preserve">
+    <value>已用新版本替换{0}个Mod。</value>
+  </data>
+  <data name="ImportReplacedNamed" xml:space="preserve">
+    <value>已用新版本替换{0}。</value>
+  </data>
+  <data name="ImportSkippedFiles_One" xml:space="preserve">
+    <value>{0}：跳过了{1}个意外的文件。</value>
+  </data>
+  <data name="ImportSkippedFiles_Other" xml:space="preserve">
+    <value>{0}：跳过了{1}个意外的文件。</value>
+  </data>
+  <data name="IssueSeparator" xml:space="preserve">
+    <value>；</value>
+  </data>
+  <data name="KeptNames_One" xml:space="preserve">
+    <value>已保留{0}原样。</value>
+  </data>
+  <data name="KeptNames_Other" xml:space="preserve">
+    <value>已保留{0}原样。</value>
+  </data>
+  <data name="LanguageNotSaved" xml:space="preserve">
+    <value>未能保存语言选择。{0}</value>
+  </data>
+  <data name="LaunchGameAlreadyRunning" xml:space="preserve">
+    <value>游戏已在运行</value>
+  </data>
+  <data name="LaunchGameAlreadyRunningDetail" xml:space="preserve">
+    <value>此3DMigoto会自行启动游戏，并且已在运行，因此两者都已启动。</value>
+  </data>
+  <data name="LaunchGameButton" xml:space="preserve">
+    <value>▶ 启动游戏</value>
+  </data>
+  <data name="LaunchGameDidntLaunch" xml:space="preserve">
+    <value>游戏未能启动</value>
+  </data>
+  <data name="LaunchGameLaunched" xml:space="preserve">
+    <value>游戏已启动</value>
+  </data>
+  <data name="LaunchGateGameRunning" xml:space="preserve">
+    <value>游戏已在运行。</value>
+  </data>
+  <data name="LaunchGateNoGame" xml:space="preserve">
+    <value>未定位游戏。请使用定位游戏…</value>
+  </data>
+  <data name="LaunchGateNoLoader" xml:space="preserve">
+    <value>缺少3DMigoto文件。请重新安装DollMI。</value>
+  </data>
+  <data name="LaunchGateReady" xml:space="preserve">
+    <value>先启动3DMigoto，再启动游戏。</value>
+  </data>
+  <data name="LaunchLaunchingGame" xml:space="preserve">
+    <value>正在启动游戏…</value>
+  </data>
+  <data name="LaunchLoaderStartsGame" xml:space="preserve">
+    <value>3DMigoto正在启动游戏</value>
+  </data>
+  <data name="LaunchLoaderStartsGameDetail" xml:space="preserve">
+    <value>此3DMigoto会自行启动游戏，因此DollMI没有再启动一份。</value>
+  </data>
+  <data name="LaunchMigotoAlreadyRunning" xml:space="preserve">
+    <value>3DMigoto已在运行。正在预热…</value>
+  </data>
+  <data name="LaunchMigotoDidntStart" xml:space="preserve">
+    <value>3DMigoto未能启动</value>
+  </data>
+  <data name="LaunchMigotoNotElevated" xml:space="preserve">
+    <value>3DMigoto未获得管理员权限</value>
+  </data>
+  <data name="LaunchMigotoNotElevatedDetail" xml:space="preserve">
+    <value>Windows权限提示未得到回应。游戏未启动。</value>
+  </data>
+  <data name="LaunchMigotoStopped" xml:space="preserve">
+    <value>3DMigoto已停止</value>
+  </data>
+  <data name="LaunchMigotoStoppedDetail" xml:space="preserve">
+    <value>在游戏启动前已关闭。游戏未启动。</value>
+  </data>
+  <data name="LaunchMigotoUp" xml:space="preserve">
+    <value>3DMigoto已启动。正在预热…</value>
+  </data>
+  <data name="LaunchNoExe" xml:space="preserve">
+    <value>没有游戏可执行文件</value>
+  </data>
+  <data name="LaunchNoExeDetail" xml:space="preserve">
+    <value>{0}下没有游戏可执行文件。请在设置中设定游戏文件夹。</value>
+  </data>
+  <data name="LaunchNotLaunched" xml:space="preserve">
+    <value>{0} · 未启动游戏</value>
+  </data>
+  <data name="LaunchStartingMigoto" xml:space="preserve">
+    <value>正在启动3DMigoto…</value>
+  </data>
+  <data name="LaunchVeilNote" xml:space="preserve">
+    <value>黑色的3DMigoto窗口是正常的。请保持其打开。</value>
+  </data>
+  <data name="LaunchWaitingPermission" xml:space="preserve">
+    <value>正在等待Windows权限提示…</value>
+  </data>
+  <data name="LibraryTitle" xml:space="preserve">
+    <value>你的Mod</value>
+  </data>
+  <data name="LocateGameButton" xml:space="preserve">
+    <value>定位游戏…</value>
+  </data>
+  <data name="LocateGamePickerTitle" xml:space="preserve">
+    <value>定位少女前线2：追放的安装文件夹</value>
+  </data>
+  <data name="LockBusy" xml:space="preserve">
+    <value>另一个操作正在进行。请稍后再试。</value>
+  </data>
+  <data name="MigotoCardNote" xml:space="preserve">
+    <value>单击关闭时生效。在游戏中，按F10重新加载更改；按F6关闭或开启所有Mod。</value>
+  </data>
+  <data name="NoCharacter" xml:space="preserve">
+    <value>无角色</value>
+  </data>
+  <data name="NoGameFolderFound" xml:space="preserve">
+    <value>未找到游戏文件夹</value>
+  </data>
+  <data name="NoPreview" xml:space="preserve">
+    <value>无预览</value>
+  </data>
+  <data name="NotAGameInstall" xml:space="preserve">
+    <value>不是少女前线2：追放的安装文件夹。{0}</value>
+  </data>
+  <data name="OverlayInfoHint" xml:space="preserve">
+    <value>HUD所选内容的哈希值和绘制次数。</value>
+  </data>
+  <data name="OverlayInfoLabel" xml:space="preserve">
+    <value>在Hunting界面上显示更多细节</value>
+  </data>
+  <data name="PasteAddButton" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="PasteCharacterLabel" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="PasteCharacterWatermark" xml:space="preserve">
+    <value>可选</value>
+  </data>
+  <data name="PasteIniLabel" xml:space="preserve">
+    <value>ini文本</value>
+  </data>
+  <data name="PasteModButton" xml:space="preserve">
+    <value>粘贴Mod…</value>
+  </data>
+  <data name="PasteModTip" xml:space="preserve">
+    <value>用ini文本制作Mod，例如用于隐藏的覆盖</value>
+  </data>
+  <data name="PasteNameLabel" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="PasteNameWatermark" xml:space="preserve">
+    <value>卡片上显示的名称</value>
+  </data>
+  <data name="PasteOffNote" xml:space="preserve">
+    <value>与所有新Mod一样，此Mod添加后处于禁用状态。</value>
+  </data>
+  <data name="PasteTitle" xml:space="preserve">
+    <value>粘贴Mod</value>
+  </data>
+  <data name="PasteWriteFailed" xml:space="preserve">
+    <value>无法添加“{0}”：无法将它写入临时文件夹。{1}</value>
+  </data>
+  <data name="PickedFolder" xml:space="preserve">
+    <value>{0}
+所选：{1}</value>
+  </data>
+  <data name="QuotedName" xml:space="preserve">
+    <value>“{0}”</value>
+  </data>
+  <data name="RecoveryPendingNotice" xml:space="preserve">
+    <value>另一个操作正在进行，刚添加的Mod可能暂时不会显示。请在其完成后重新打开DollMI，或启用或禁用一个Mod来重新检查。</value>
+  </data>
+  <data name="ReplaceBodyOne" xml:space="preserve">
+    <value>用新版本替换“{0}”吗？它会保持现在的启用或禁用状态。</value>
+  </data>
+  <data name="ReplaceBodyOther" xml:space="preserve">
+    <value>用新版本替换{0}个Mod吗？{1}各自保持现在的启用或禁用状态。</value>
+  </data>
+  <data name="ReplaceConfirm" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="ReplaceShiftHint" xml:space="preserve">
+    <value>拖放时按住Shift可跳过此问题。</value>
+  </data>
+  <data name="ReplaceTitle" xml:space="preserve">
+    <value>替换Mod</value>
+  </data>
+  <data name="RestartLanguageBody" xml:space="preserve">
+    <value>新语言将在重新启动后生效。</value>
+  </data>
+  <data name="RestartLanguageConfirm" xml:space="preserve">
+    <value>重新启动</value>
+  </data>
+  <data name="RestartLanguageLater" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="RestartLanguageTitle" xml:space="preserve">
+    <value>重新启动DollMI？</value>
+  </data>
+  <data name="RevealFolderButton" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="SearchWatermark" xml:space="preserve">
+    <value>搜索…</value>
+  </data>
+  <data name="SettingsButton" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SettingsButtonTip" xml:space="preserve">
+    <value>游戏文件夹和诊断信息</value>
+  </data>
+  <data name="SettingsLanguageHint" xml:space="preserve">
+    <value>在下次启动DollMI时生效。</value>
+  </data>
+  <data name="SettingsLanguageLabel" xml:space="preserve">
+    <value>语言（Language）</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="ShowWarningsHint" xml:space="preserve">
+    <value>Mod冲突和未知条目，在游戏启动后以及每次按F10后显示几秒钟。无论是否显示，都会写入d3d11_log.txt。</value>
+  </data>
+  <data name="ShowWarningsLabel" xml:space="preserve">
+    <value>在屏幕上显示3DMigoto的警告</value>
+  </data>
+  <data name="SortActiveFirst" xml:space="preserve">
+    <value>已启用优先</value>
+  </data>
+  <data name="SortCharacter" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="SortRecentlyAdded" xml:space="preserve">
+    <value>最近添加</value>
+  </data>
+  <data name="SortSessionOnly" xml:space="preserve">
+    <value>排序已在本次运行中设置。{0}</value>
+  </data>
+  <data name="StatusActive" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="StatusDuplicate" xml:space="preserve">
+    <value>重复</value>
+  </data>
+  <data name="StatusInactive" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="StatusModCount_One" xml:space="preserve">
+    <value>{0}个Mod · {1}个已启用</value>
+  </data>
+  <data name="StatusModCount_Other" xml:space="preserve">
+    <value>{0}个Mod · {1}个已启用</value>
+  </data>
+  <data name="StatusNoMods" xml:space="preserve">
+    <value>还没有Mod</value>
+  </data>
+  <data name="SubtitleUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="SupportCard" xml:space="preserve">
+    <value>支持</value>
+  </data>
+  <data name="SupportNote" xml:space="preserve">
+    <value>复制一份经过脱敏的摘要，用于粘贴到求助帖中。不包含账户名或个人路径。</value>
+  </data>
+  <data name="UseGpuHint" xml:space="preserve">
+    <value>部分Mod需要它。每次更改前都会备份游戏的设置文件。在下次启动游戏时生效。</value>
+  </data>
+  <data name="UseGpuLabel" xml:space="preserve">
+    <value>使用GPU蒙皮</value>
+  </data>
+  <data name="VersionLine" xml:space="preserve">
+    <value>DollMI {0}</value>
+  </data>
+  <data name="WorkingIndicator" xml:space="preserve">
+    <value>◌ 处理中…</value>
+  </data>
+  <data name="WrongFolderHint" xml:space="preserve">
+    <value>请选择包含GF2_Exilium.exe的文件夹。</value>
+  </data>
+  <data name="ZippedModFilter" xml:space="preserve">
+    <value>Zip压缩的Mod</value>
+  </data>
+</root>

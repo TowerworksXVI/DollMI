@@ -9,6 +9,7 @@ using DollMI.Core;
 using DollMI.Core.Apply;
 using DollMI.Core.Library;
 using DollMI.Core.Migoto;
+using DollMI.Core.Text;
 
 namespace DollMI.App.ViewModels;
 
@@ -26,9 +27,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>Startup notice shown when another operation held the lock so crash-recovery couldn't run here.
     /// Names a real way to re-check, and is cleared as soon as a locked op successfully starts (that op runs
     /// recovery itself and reconciles after).</summary>
-    private const string RecoveryPendingNotice =
-        "Another operation is in progress, so a just-added mod may not appear yet. Reopen DollMI once it " +
-        "finishes, or activate/deactivate a mod to re-check.";
+    private static string RecoveryPendingNotice => Strings.RecoveryPendingNotice;
 
     /// <summary>The startup <see cref="RecoveryPendingNotice"/> is showing and hasn't been superseded yet.</summary>
     private bool _recoveryPending;
@@ -36,8 +35,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>What an unavailable lock means when the app's own data folder can't be written: the lock file
     /// itself has nowhere to live, so nothing is going to finish and release it. Names the move that fixes it
     /// rather than a retry that never will.</summary>
-    private const string DataDirUnwritable =
-        "DollMI can't save its settings here. Move the DollMI folder somewhere it can write, not Program Files.";
+    private static string DataDirUnwritable => Strings.DataDirUnwritable;
 
     /// <summary>Window shutdown: release the last cards' preview bitmaps (the view calls this on close). A
     /// reconcile disposes its own replaced cards inline, AFTER unbinding them from the view; this is only the
@@ -50,8 +48,15 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     public MainWindowViewModel()
     {
         _paths = ResolvePaths();
+        _settings = GameSettings.Load(_paths.DataDir);
+        HostSettings = _settings.Host;
+        _dates = LibraryDates.Load(_paths.DataDir);
         RefreshGameStatus();
         RefreshHostHealth();
+        RefreshGpuSkinning();
+        // The host ini ships in the release zip, so an extract-over-old update resets it; writing the
+        // remembered settings back at every start is what makes them survive one.
+        if (MigotoHost.Apply(HostSettings) is { } problem) ReportError(problem);
         RecoverInterruptedLibrarySwap();
         ReconcileAndRefresh();
     }
@@ -101,8 +106,48 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     {
         IsGameFound = !string.IsNullOrEmpty(_paths.GameDir);
         GamePath = _paths.GameDir;
-        GameStatusText = IsGameFound ? _paths.GameDir : "No game folder found";
+        GameStatusText = IsGameFound ? _paths.GameDir : Strings.NoGameFolderFound;
         RaiseLaunchGate();
+    }
+
+    /// <summary>Everything remembered in <c>app_config.json</c>. One instance, changed in place, because every
+    /// save writes the whole file: a fresh object per change would drop the fields it didn't set.</summary>
+    private readonly GameSettings _settings;
+
+    /// <summary>The host ini keys the player flips from Settings, as last saved.</summary>
+    public HostSettings HostSettings { get; private set; }
+
+    /// <summary>Apply changed host settings: remembered first, then written into the host ini. The ini is what
+    /// the running host reads on its next F10, so a change takes effect without a relaunch.</summary>
+    public void SetHostSettings(HostSettings settings)
+    {
+        if (settings == HostSettings) return;
+        HostSettings = settings;
+        _settings.GameDir = IsGameFound ? _paths.GameDir : null;
+        _settings.Host = settings;
+        var save = _settings.Save(_paths.DataDir);
+        if (MigotoHost.Apply(settings) is { } problem) ReportError(problem);
+        else if (!save.Persisted) ReportError(Strings.HostSettingsSessionOnly(save.Error));
+        else ShowToast(Strings.HostSettingsApplied);
+    }
+
+    /// <summary>The language picked in Settings, or null when the app follows the Windows display language.</summary>
+    public string? Language => _settings.Language;
+
+    /// <summary>Remember the language Settings picked; it applies at the next start. True when it was saved
+    /// and selects a language other than the one this launch runs in, so a restart has something to
+    /// change.</summary>
+    public bool SetLanguage(string tag)
+    {
+        if (string.Equals(tag, _settings.Language, StringComparison.Ordinal)) return false;
+        _settings.Language = tag;
+        var save = _settings.Save(_paths.DataDir);
+        if (!save.Persisted)
+        {
+            ReportError(Strings.LanguageNotSaved(save.Error));
+            return false;
+        }
+        return Catalog.Resolve(tag) != Catalog.CurrentTag;
     }
 
     /// <summary>Accept a manually-picked folder only if it's a real GF2 install; remember it and re-render.</summary>
@@ -111,17 +156,19 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         var (valid, problem) = GameLocator.ValidateDetailed(path);
         if (valid is null)
         {
-            ShowToast($"Not a GF2 install. {problem}");
+            ReportError(Strings.NotAGameInstall(problem));
             return;
         }
         _paths = new LoaderPaths { GameDir = valid, DataDir = _paths.DataDir };
-        var save = new GameSettings { GameDir = valid }.Save(_paths.DataDir);
+        _settings.GameDir = valid;
+        var save = _settings.Save(_paths.DataDir);
         Notice = null;
         RefreshGameStatus();
+        RefreshGpuSkinning();
         ReconcileAndRefresh();
         // The in-memory pick is live either way; only warn when it won't survive a relaunch (don't promise
         // durable state the next launch would forget).
-        if (!save.Persisted) ReportError($"Game folder set for this session. {save.Error}");
+        if (!save.Persisted) ReportError(Strings.GameFolderSessionOnly(save.Error));
     }
 
     // ---- library -----------------------------------------------------------
@@ -140,7 +187,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     private void ReportError(string message)
     {
         LastError = message;
-        ShowToast(message);
+        ShowToast(message, sticky: true);
     }
 
     /// <summary>"Add mod…" is offered only when no job is running.</summary>
@@ -192,30 +239,44 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         }
 
         if (error is not null)
-            ReportError($"Couldn't delete {card.Name}. {error.Message}");
+            ReportError(Strings.CouldntDeleteCause(card.Name, error.Message));
         else if (result.Ok)
-            ShowToast($"Deleted {card.Name} from the library.");
+            ShowToast(Strings.DeletedFromLibrary(card.Name));
         else if (result.Outcome == ModLibrary.RemoveOutcome.DeleteFailed)
-            ReportError($"Couldn't delete {card.Name}. Its folder could not be deleted. {result.Detail}");
+            ReportError(Strings.CouldntDeleteFolder(card.Name, result.Detail));
         else if (result.Outcome == ModLibrary.RemoveOutcome.Duplicate)
-            ReportError($"Couldn't delete {card.Name}. {result.Detail}");
+            ReportError(Strings.CouldntDeleteCause(card.Name, result.Detail));
         else
-            ShowToast($"{card.Name} was already gone from the library.");
+            ShowToast(Strings.AlreadyGone(card.Name));
     }
 
     private CancellationTokenSource? _toastCts;
 
-    /// <summary>Show a transient toast: set the message, then auto-clear it after a few seconds (a newer
-    /// toast cancels the pending clear). Runs on the UI thread — callers are already there (the import/toggle
-    /// continuations resume on it), so no marshaling is needed.</summary>
-    private async void ShowToast(string message)
+    /// <summary>How long a confirmation stays up. A failure is <paramref name="sticky"/>: it stays until the
+    /// user dismisses it or something newer replaces it — a failure is the text they most need to finish
+    /// reading, and the game-folder one runs to three lines.</summary>
+    private static readonly TimeSpan ToastDwell = TimeSpan.FromSeconds(4);
+
+    /// <summary>Show a toast: set the message, then auto-clear it after <see cref="ToastDwell"/> unless
+    /// <paramref name="sticky"/> (a newer toast cancels the pending clear either way). Runs on the UI thread —
+    /// callers are already there (the import/toggle continuations resume on it), so no marshaling is
+    /// needed.</summary>
+    private async void ShowToast(string message, bool sticky = false)
     {
         Notice = message;
         _toastCts?.Cancel();
         var cts = _toastCts = new CancellationTokenSource();
-        try { await Task.Delay(TimeSpan.FromSeconds(4), cts.Token); }
+        if (sticky) return;
+        try { await Task.Delay(ToastDwell, cts.Token); }
         catch (TaskCanceledException) { return; }
         if (Notice == message) Notice = null;
+    }
+
+    /// <summary>The toast was clicked: it has been read.</summary>
+    public void DismissNotice()
+    {
+        _toastCts?.Cancel();
+        Notice = null;
     }
 
     private string _searchText = "";
@@ -225,10 +286,93 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         set { if (SetProperty(ref _searchText, value)) Refilter(); }
     }
 
+    // ---- sort and character filter ------------------------------------------
+
+    /// <summary>The sort menu, in <see cref="LibrarySort"/> order.</summary>
+    public IReadOnlyList<string> SortOptions { get; } =
+        new[] { Strings.SortActiveFirst, Strings.SortName, Strings.SortRecentlyAdded, Strings.SortCharacter };
+
+    /// <summary>The chosen sort, as an index into <see cref="SortOptions"/>. Remembered across launches.</summary>
+    public int SortIndex
+    {
+        get => (int)_settings.Sort;
+        set
+        {
+            var sort = Enum.IsDefined(typeof(LibrarySort), value) ? (LibrarySort)value : LibrarySort.ActiveFirst;
+            if (sort == _settings.Sort) return;
+            _settings.Sort = sort;
+            OnPropertyChanged();
+            Refilter();
+            var save = _settings.Save(_paths.DataDir);
+            if (!save.Persisted) ReportError(Strings.SortSessionOnly(save.Error));
+        }
+    }
+
+    /// <summary>One entry in the character filter: every mod, the mods naming one character, or the mods
+    /// naming none.</summary>
+    public sealed record CharacterFilter(string Label, string? Character, bool NoCharacter = false)
+    {
+        public bool Admits(LibraryEntry e) =>
+            NoCharacter ? e.Character.Length == 0
+            : Character is null || string.Equals(e.Character, Character, StringComparison.OrdinalIgnoreCase);
+        public override string ToString() => Label;
+    }
+
+    private static readonly CharacterFilter AllCharacters = new(Strings.AllCharacters, null);
+
+    /// <summary>The character filter's choices, rebuilt from the library on every refresh.</summary>
+    public ObservableCollection<CharacterFilter> CharacterFilters { get; } = new() { AllCharacters };
+
+    private CharacterFilter _characterFilter = AllCharacters;
+    /// <summary>The chosen character filter. Not remembered: a filter left on would hide mods at the next
+    /// launch with nothing saying why.</summary>
+    public CharacterFilter? SelectedCharacterFilter
+    {
+        get => _characterFilter;
+        set { if (SetProperty(ref _characterFilter, value ?? AllCharacters)) Refilter(); }
+    }
+
+    /// <summary>Rebuild the filter's choices from the library, keeping the chosen one while a mod still names
+    /// it.</summary>
+    private void RebuildCharacterFilters()
+    {
+        var keep = _characterFilter;
+        var options = new List<CharacterFilter> { AllCharacters };
+        options.AddRange(LibraryOrder.Characters(_allCards.Select(c => c.Entry)).Select(ch => new CharacterFilter(ch, ch)));
+        if (_allCards.Any(c => c.Entry.Character.Length == 0))
+            options.Add(new CharacterFilter(Strings.NoCharacter, null, NoCharacter: true));
+
+        CharacterFilters.Clear();
+        foreach (var o in options) CharacterFilters.Add(o);
+        // Records compare by value, so the same choice rebuilt is found again.
+        _characterFilter = options.FirstOrDefault(o => o == keep) ?? AllCharacters;
+        OnPropertyChanged(nameof(SelectedCharacterFilter));
+    }
+
+    // ---- date added -----------------------------------------------------------
+
+    /// <summary>When each mod was added, for the Recently added sort.</summary>
+    private readonly LibraryDates _dates;
+
+    /// <summary>A save of <see cref="_dates"/> has failed and been reported; the next failure stays quiet so
+    /// every refresh doesn't repeat it, and a success re-arms the report.</summary>
+    private bool _datesSaveReported;
+
+    private void SaveDates()
+    {
+        if (_dates.Save(_paths.DataDir) is { } problem)
+        {
+            if (!_datesSaveReported) ReportError(problem);
+            _datesSaveReported = true;
+        }
+        else _datesSaveReported = false;
+    }
+
     /// <summary>Rebuild the card list from the library (the single read the UI renders).</summary>
     private void ReconcileAndRefresh()
     {
         IReadOnlyList<LibraryEntry> entries = new ModLibrary(MigotoHost.ModsDir).Cards();
+        if (_dates.Reconcile(entries)) SaveDates();
         string? openKey = DetailsCard?.Key;
         // Unbind the old cards from the view BEFORE disposing their native bitmaps: drop the open drawer,
         // rebuild _allCards, and republish Cards (via Refilter) so nothing on screen still references a card
@@ -238,6 +382,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         DetailsCard = null;
         _allCards.Clear();
         _allCards.AddRange(entries.Select(e => new ModCardVm(e, this)));
+        RebuildCharacterFilters();
         Refilter();
         // keep an open drawer pointing at the rebuilt card (or leave it closed if the mod is gone)
         if (openKey is not null) DetailsCard = _allCards.FirstOrDefault(c => c.Key == openKey);
@@ -245,43 +390,112 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
 
         int active = _allCards.Count(c => c.IsOn);
         StatusLine = _allCards.Count == 0
-            ? "No mods yet"
-            : $"{_allCards.Count} mod{(_allCards.Count == 1 ? "" : "s")} · {active} active";
+            ? Strings.StatusNoMods
+            : Catalog.Plural(_allCards.Count, Strings.StatusModCount_One(_allCards.Count, active),
+                Strings.StatusModCount_Other(_allCards.Count, active));
         OnPropertyChanged(nameof(HasCards));
         OnPropertyChanged(nameof(ShowEmptyHint));
+        RaiseGpuWarning();
     }
 
     private void Refilter()
     {
         string q = _searchText.Trim();
-        IEnumerable<ModCardVm> shown = _allCards;
+        IEnumerable<ModCardVm> shown = _allCards.Where(c => _characterFilter.Admits(c.Entry));
         if (q.Length > 0)
-            shown = _allCards.Where(c =>
+            shown = shown.Where(c =>
                 c.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
                 c.Subtitle.Contains(q, StringComparison.OrdinalIgnoreCase));
         Cards.Clear();
-        foreach (var c in shown) Cards.Add(c);
+        foreach (var c in LibraryOrder.Sort(shown, c => c.Entry, _settings.Sort, _dates.AddedOf)) Cards.Add(c);
     }
 
     // ---- import ------------------------------------------------------------
 
-    /// <summary>Import one dropped/browsed path (off-thread); a convenience over <see cref="ImportFilesAsync"/>.</summary>
-    public Task ImportDroppedAsync(string path) => ImportFilesAsync(new[] { path });
+    /// <summary>The tally of one batch import, filled across its passes and summarized in one toast.</summary>
+    private sealed class ImportTally
+    {
+        public readonly List<string> Added = new(), Replaced = new(), Rejected = new(), Notes = new();
+        /// <summary>Every mod this batch added or replaced, for the GPU skinning question.</summary>
+        public readonly List<LibraryEntry> Landed = new();
+        /// <summary>The keys of the mods replaced in the pass that just ran, to date as added now.</summary>
+        public readonly List<string> ReplacedKeys = new();
+        /// <summary>The paths refused only because their name is taken, with the names they would replace.</summary>
+        public readonly List<(string Path, string Key)> Taken = new();
+    }
 
-    /// <summary>Import a batch of mods (a folder or a zip each), then re-render. Each lands OFF; rejects are
-    /// summarized in the notice.</summary>
-    public async Task ImportFilesAsync(IEnumerable<string> paths)
+    /// <summary>Import a batch of mods (a folder or a zip each), then re-render. A new mod lands OFF. When some
+    /// names are already in the library, <paramref name="askReplace"/> is shown those names once, and a yes
+    /// replaces each of them in its current on/off state; a no keeps them as they were. Rejects are summarized
+    /// in the notice. When a mod that landed needs GPU skinning and it is off, <paramref name="askGpuSkinning"/>
+    /// is shown their names once, after the summary.</summary>
+    public async Task ImportFilesAsync(IEnumerable<string> paths, Func<IReadOnlyList<string>, Task<bool>> askReplace,
+        Func<IReadOnlyList<string>, Task<GpuSkinningChoice>> askGpuSkinning)
     {
         if (IsBusy) return;
         var files = paths.ToList();
         if (files.Count == 0) return;
         LastError = null;
-        if (TryLockOrReport() is not { } mutex) return;
 
+        var tally = new ImportTally();
+        if (!await ImportPassAsync(files, replace: false, tally)) return;
+
+        if (tally.Taken.Count > 0)
+        {
+            var names = tally.Taken.Select(x => x.Key).ToList();
+            if (await askReplace(names))
+                await ImportPassAsync(tally.Taken.Select(x => x.Path).ToList(), replace: true, tally);
+            else
+            {
+                string kept = string.Join(CoreStrings.NameSeparator, names);
+                tally.Notes.Add(Catalog.Plural(names.Count, Strings.KeptNames_One(kept), Strings.KeptNames_Other(kept)));
+            }
+        }
+
+        if (tally.Rejected.Count > 0) LastError = string.Join("\n", tally.Rejected);
+        if (SummarizeImport(tally) is { } toast) ShowToast(toast);
+
+        if (GpuModsToAskAbout(tally.Landed) is { Count: > 0 } needGpu)
+            await ApplyGpuSkinningChoiceAsync(await askGpuSkinning(needGpu));
+    }
+
+    /// <summary>The characters the library's mods name, for the paste window's suggestions.</summary>
+    public IReadOnlyList<string> LibraryCharacters => LibraryOrder.Characters(_allCards.Select(c => c.Entry));
+
+    /// <summary>Add a mod made from pasted ini text: the text and its name are written as a mod folder in a
+    /// throwaway dir, which is then imported like a dropped folder — same gate, lands off, same replace
+    /// question when the name is taken. The caller has already checked the text with
+    /// <see cref="PastedMod.Problem"/>.</summary>
+    public async Task PasteModAsync(string name, string? character, string iniText,
+        Func<IReadOnlyList<string>, Task<bool>> askReplace,
+        Func<IReadOnlyList<string>, Task<GpuSkinningChoice>> askGpuSkinning)
+    {
+        if (IsBusy) return;
+        string temp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "dollmi-paste-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            string dir;
+            try { dir = PastedMod.Write(temp, name, iniText, character); }
+            catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException)
+            {
+                ReportError(Strings.PasteWriteFailed(name, e.Message));
+                return;
+            }
+            await ImportFilesAsync(new[] { dir }, askReplace, askGpuSkinning);
+        }
+        finally
+        {
+            try { if (System.IO.Directory.Exists(temp)) System.IO.Directory.Delete(temp, recursive: true); }
+            catch { /* best effort: a leftover in the temp folder is invisible to the library and the host */ }
+        }
+    }
+
+    /// <summary>One locked import pass over <paramref name="files"/>, adding to <paramref name="tally"/>.
+    /// False when the lock couldn't be taken (already reported).</summary>
+    private async Task<bool> ImportPassAsync(List<string> files, bool replace, ImportTally tally)
+    {
+        if (TryLockOrReport() is not { } mutex) return false;
         IsBusy = true;
-        var accepted = new List<string>();
-        var rejected = new List<string>();
-        var notes = new List<string>();
         try
         {
             await Task.Run(() =>
@@ -290,18 +504,31 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
                 foreach (var f in files)
                 {
                     ModImporter.ImportOutcome o;
-                    try { o = importer.Import(f); }
-                    catch (Exception e) { rejected.Add($"{System.IO.Path.GetFileName(f)}: {e.Message}"); continue; }
+                    try { o = importer.Import(f, replace); }
+                    catch (Exception e) { tally.Rejected.Add(Strings.ImportFileFailed(System.IO.Path.GetFileName(f), e.Message)); continue; }
                     if (o.Accepted)
                     {
-                        accepted.Add(o.Name ?? o.Key);
+                        (o.Replaced ? tally.Replaced : tally.Added).Add(o.Name ?? o.Key);
+                        if (o.Replaced) tally.ReplacedKeys.Add(o.Key);
+                        if (o.Entry is { } landed) tally.Landed.Add(landed);
                         // Benign but worth surfacing: files the extractor skipped for a disallowed extension.
                         if (o.Skipped.Count > 0)
-                            notes.Add($"{o.Name ?? o.Key}: skipped {o.Skipped.Count} unexpected file(s).");
+                            tally.Notes.Add(Catalog.Plural(o.Skipped.Count,
+                                Strings.ImportSkippedFiles_One(o.Name ?? o.Key, o.Skipped.Count),
+                                Strings.ImportSkippedFiles_Other(o.Name ?? o.Key, o.Skipped.Count)));
                     }
-                    else rejected.Add($"Can't add {o.Name ?? System.IO.Path.GetFileName(f)}. {string.Join("; ", o.Issues)}");
+                    else if (o.NameTaken) tally.Taken.Add((f, o.Key));
+                    else tally.Rejected.Add(Strings.CantAdd(o.Name ?? System.IO.Path.GetFileName(f),
+                        string.Join(Strings.IssueSeparator, o.Issues)));
                 }
             });
+            // A replaced mod counts as just added; a new one is dated by its new folder at the refresh below.
+            if (tally.ReplacedKeys.Count > 0)
+            {
+                foreach (var key in tally.ReplacedKeys) _dates.MarkAdded(key, DateTime.UtcNow);
+                tally.ReplacedKeys.Clear();
+                SaveDates();
+            }
         }
         finally
         {
@@ -309,9 +536,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             ReconcileAndRefresh();
             IsBusy = false;
         }
-
-        if (rejected.Count > 0) LastError = string.Join("\n", rejected);
-        if (SummarizeImport(accepted, rejected, notes) is { } toast) ShowToast(toast);
+        return true;
     }
 
     /// <summary>Take the cross-process lock for a mutating op, or surface a busy message and return null.
@@ -324,7 +549,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             // An unwritable data folder fails the lock file itself. That is not contention, and "try again"
             // would be advice that never comes good, so the writability read decides which message this is.
             ReportError(WritabilityPreflight.IsDirWritable(_paths.DataDir, out _)
-                ? "Another operation is in progress. Try again in a moment."
+                ? Strings.LockBusy
                 : DataDirUnwritable);
         else if (_recoveryPending)
         {
@@ -336,22 +561,24 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         return mutex;
     }
 
-    private static string? SummarizeImport(List<string> accepted, List<string> rejected, List<string> notes)
+    private static string? SummarizeImport(ImportTally t)
     {
-        // slim on the happy path: one clean add is just its name; rejections + skip notes carry their detail
-        if (accepted.Count == 1 && rejected.Count == 0 && notes.Count == 0) return $"Added {accepted[0]}.";
+        // slim on the happy path: one clean add or replace is just its name; rejections + notes carry detail
         var parts = new List<string>();
-        if (accepted.Count > 0) parts.Add($"Added {accepted.Count} mods.");
-        parts.AddRange(rejected);
-        parts.AddRange(notes);
+        if (t.Added.Count == 1) parts.Add(Strings.ImportAddedNamed(t.Added[0]));
+        else if (t.Added.Count > 1) parts.Add(Strings.ImportAddedCount(t.Added.Count));
+        if (t.Replaced.Count == 1) parts.Add(Strings.ImportReplacedNamed(t.Replaced[0]));
+        else if (t.Replaced.Count > 1) parts.Add(Strings.ImportReplacedCount(t.Replaced.Count));
+        parts.AddRange(t.Rejected);
+        parts.AddRange(t.Notes);
         return parts.Count == 0 ? null : string.Join("\n", parts);
     }
 
     // ---- toggle ------------------------------------------------------------
 
     /// <summary>Turn a card's mod ON or OFF off-thread, one job at a time, then re-reconcile so the badge
-    /// follows real on-disk state. A mod is OFF while its folder carries the host's <c>DISABLED_</c> prefix, so
-    /// the toggle is a rename — Core owns the prefix, this only names the direction.</summary>
+    /// follows real on-disk state. A mod is OFF while its folder name is one the host skips, so the toggle is a
+    /// rename — Core owns the naming, this only names the direction.</summary>
     public async Task ToggleAsync(ModCardVm card)
     {
         if (IsBusy || !card.CanToggle) return;
@@ -361,7 +588,6 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         IsBusy = true;
         card.IsBusy = true;
         bool deactivating = card.IsOn;
-        string failed = $"Couldn't {(deactivating ? "deactivate" : "activate")} {card.Name}.";
         string? error = null;
         try
         {
@@ -369,11 +595,11 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             // A refused rename comes back as a result, not an exception, and its detail already carries the
             // "close the game" steer for the folder the host is holding open. Reading only the exception
             // would let the badge snap back with nothing said.
-            if (!result.Ok) error = $"{failed} {result.Detail}";
+            if (!result.Ok) error = ToggleFailed(deactivating, card.Name, result.Detail);
         }
         catch (Exception e)
         {
-            error = $"{failed} {e.Message}";
+            error = ToggleFailed(deactivating, card.Name, e.Message);
         }
         finally
         {
@@ -383,6 +609,9 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         }
         if (error is not null) ReportError(error);
     }
+
+    private static string ToggleFailed(bool deactivating, string name, string? reason) =>
+        deactivating ? Strings.DeactivateFailed(name, reason) : Strings.ActivateFailed(name, reason);
 
     // ---- diagnostics snapshot (one-click copy) ------------------------------------------------------------
 
@@ -409,8 +638,9 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             // not the game was located.
             DataDirWritable = WritabilityPreflight.IsDirWritable(_paths.DataDir, out _),
             Host = MigotoHost.Check(),
-            Mods = _allCards.Select(c => new Diagnostics.ModLine(c.Key, c.StatusText)).ToList(),
+            Mods = _allCards.Select(c => new Diagnostics.ModLine(c.Key, c.DiagnosticsStatus)).ToList(),
             LastError = LastError,
+            GpuSkinning = GpuSkinning,
         });
     }
 }

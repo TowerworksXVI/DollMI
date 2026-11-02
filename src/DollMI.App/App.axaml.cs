@@ -12,6 +12,10 @@ public partial class App : Application
 {
     private IClassicDesktopStyleApplicationLifetime? _desktop;
 
+    /// <summary>Set when the user chose to restart into a new language; <see cref="Program"/> starts the app
+    /// again once this one has shut down.</summary>
+    public static bool RestartRequested;
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()

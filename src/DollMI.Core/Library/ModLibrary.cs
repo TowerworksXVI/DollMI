@@ -21,9 +21,16 @@ namespace DollMI.Core.Library;
 /// </summary>
 public sealed class ModLibrary
 {
-    /// <summary>The folder-name prefix that marks a mod off. It is the host ini's <c>exclude_recursive</c>
-    /// convention, so the host and this app agree on what "off" means with nothing shared but the name.</summary>
+    /// <summary>The folder-name prefix this app writes to turn a mod off.</summary>
     public const string DisabledPrefix = "DISABLED_";
+
+    /// <summary>What the host ini's <c>exclude_recursive = DISABLED*</c> skips: any name starting with this,
+    /// in any case (3DMigoto compiles the glob caseless). A folder reads as off exactly when the host skips
+    /// it, so a hand-named <c>DISABLEDthing</c> or <c>disabled thing</c> shows off like the app's own.</summary>
+    private const string HostExcludeStem = "DISABLED";
+
+    /// <summary>What may sit between the stem and the mod's own name in a hand-made disabled folder.</summary>
+    private static readonly char[] StemSeparators = { '_', ' ', '-', '.' };
 
     private readonly string _modsDir;
 
@@ -38,18 +45,19 @@ public sealed class ModLibrary
 
     // ----------------------------------------------------------------- names
 
-    /// <summary>True when a folder name carries the disabled prefix.</summary>
+    /// <summary>True when the host skips a folder by this name, which is when the app shows it off.</summary>
     public static bool IsDisabled(string folderName) =>
-        folderName.StartsWith(DisabledPrefix, StringComparison.OrdinalIgnoreCase);
+        folderName.StartsWith(HostExcludeStem, StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>A folder name reduced to the mod's identity: the name with the disabled prefix stripped, so
-    /// a mod keeps one key across a toggle. The prefix is stripped until none remains, so a folder that
-    /// somehow carries it twice reads as the same mod as one carrying it once — otherwise a doubled prefix
-    /// would key a mod under a name that still says DISABLED, and a toggle would build a third one.</summary>
+    /// <summary>A folder name reduced to the mod's identity: the name with the disabled stem and the
+    /// separators after it stripped, so a mod keeps one key across a toggle and <c>DISABLED thing</c> is the
+    /// same mod as <c>thing</c>. The stem is stripped until none remains, so a folder that somehow carries it
+    /// twice reads as the same mod as one carrying it once — otherwise a doubled prefix would key a mod under
+    /// a name that still says DISABLED, and a toggle would build a third one.</summary>
     public static string KeyOf(string folderName)
     {
         string s = folderName;
-        while (IsDisabled(s)) s = s[DisabledPrefix.Length..];
+        while (IsDisabled(s)) s = s[HostExcludeStem.Length..].TrimStart(StemSeparators);
         return s;
     }
 
@@ -86,11 +94,7 @@ public sealed class ModLibrary
             cards.Add(entry);
         }
 
-        return cards
-            .OrderBy(e => e.Enabled ? 0 : 1)
-            .ThenBy(e => e.Character.ToLowerInvariant(), StringComparer.Ordinal)
-            .ThenBy(e => e.Name.ToLowerInvariant(), StringComparer.Ordinal)
-            .ToList();
+        return LibraryOrder.Sort(cards, e => e, LibrarySort.ActiveFirst);
     }
 
     /// <summary>Build a card from one mod folder: its state from the folder name, its display metadata from
@@ -117,6 +121,7 @@ public sealed class ModLibrary
             Character = Trimmed(meta?.Character) ?? "",
             Outfit = Trimmed(meta?.Outfit) ?? "",
             Preview = preview,
+            RequiresGpuSkinning = meta?.RequiresGpuSkinning == true,
             ModDir = modDir,
             Enabled = enabled,
             Status = enabled ? LibraryStatus.Active : LibraryStatus.Off,
@@ -166,7 +171,7 @@ public sealed class ModLibrary
         var matches = FoldersFor(key);
         if (matches.Count == 0)
             return new ToggleResult(ToggleOutcome.NotInLibrary,
-                $"not in the library: {key}.{KeyMatch.DidYouMean(key, AllKeys())}");
+                CoreStrings.LibraryNotInLibrary(key, KeyMatch.DidYouMean(key, AllKeys())));
         if (matches.Count > 1)
             return new ToggleResult(ToggleOutcome.Duplicate, DuplicateDetail(key, matches));
 
@@ -204,7 +209,7 @@ public sealed class ModLibrary
         var matches = FoldersFor(key);
         if (matches.Count == 0)
             return new RemoveResult(RemoveOutcome.NotInLibrary,
-                $"not in the library: {key}.{KeyMatch.DidYouMean(key, AllKeys())}");
+                CoreStrings.LibraryNotInLibrary(key, KeyMatch.DidYouMean(key, AllKeys())));
         if (matches.Count > 1)
             return new RemoveResult(RemoveOutcome.Duplicate, DuplicateDetail(key, matches));
 
@@ -227,5 +232,5 @@ public sealed class ModLibrary
         EnumerateModDirs().Select(d => KeyOf(Path.GetFileName(d))).Where(k => k.Length > 0).Distinct();
 
     private static string DuplicateDetail(string key, IReadOnlyList<string> matches) =>
-        $"'{key}' maps to {matches.Count} folders; delete all but one, then retry: {string.Join(", ", matches)}";
+        CoreStrings.LibraryDuplicateFolders(key, matches.Count, string.Join(", ", matches));
 }

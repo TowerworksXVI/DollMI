@@ -34,12 +34,13 @@ public sealed class LoaderPaths
                        ?? GameLocator.Validate(Environment.GetEnvironmentVariable("DOLLMI_GAME_DIR"))
                        ?? GameLocator.Find();
 
-        string data = Environment.GetEnvironmentVariable("DOLLMI_DATA_DIR") is { Length: > 0 } d
-            ? d
-            : DurableRoot;
-
-        return new LoaderPaths { GameDir = game ?? "", DataDir = data };
+        return new LoaderPaths { GameDir = game ?? "", DataDir = DataRoot };
     }
+
+    /// <summary>The durable data root alone, without the game search <see cref="Resolve"/> runs:
+    /// <c>DOLLMI_DATA_DIR</c> when set, else <see cref="DurableRoot"/>.</summary>
+    public static string DataRoot =>
+        Environment.GetEnvironmentVariable("DOLLMI_DATA_DIR") is { Length: > 0 } d ? d : DurableRoot;
 
     /// <summary>Durable-state root: the folder holding the app EXE. In the release layout the exe sits alone
     /// at the root with the assemblies in an <c>app</c> subfolder (so the user's state — the bundled host's

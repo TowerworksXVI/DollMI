@@ -139,6 +139,75 @@ public class LibrarySwapTests
         Assert.Equal("v2", File.ReadAllText(Path.Combine(dest, "content.txt")));
     }
 
+    // ---- replace -----------------------------------------------------------------------------
+
+    [Fact]
+    public void Replace_SwapsTheNewCopyIn_AndLeavesNothingBehind()
+    {
+        using var t = new TempDir();
+        string mods = Mods(t);
+        WriteMod(Path.Combine(mods, "jacket"), "v1");
+        WriteMod(t.At("src"), "v2");
+
+        string dest = LibrarySwap.Replace(mods, t.At("src"), Path.Combine(mods, "jacket"), "jacket");
+
+        Assert.Equal("v2", File.ReadAllText(Path.Combine(dest, "content.txt")));
+        Assert.Equal(new[] { "jacket" }, Directory.GetDirectories(mods).Select(Path.GetFileName).ToArray());
+        Assert.Empty(Directory.GetDirectories(LibrarySwap.WorkingRootFor(mods)!));
+    }
+
+    [Fact]
+    public void Replace_WhenTheOldFolderCannotMove_LeavesTheOldModAndNothingStaged()
+    {
+        // The game holding a file open is the real-world case: the old folder can't be set aside, so nothing
+        // changes and the failure carries back to the caller.
+        using var t = new TempDir();
+        string mods = Mods(t);
+        string old = Path.Combine(mods, "jacket");
+        WriteMod(old, "v1");
+        WriteMod(t.At("src"), "v2");
+
+        using (File.Open(Path.Combine(old, "content.txt"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.ThrowsAny<IOException>(() => LibrarySwap.Replace(mods, t.At("src"), old, "jacket"));
+        }
+
+        Assert.Equal("v1", File.ReadAllText(Path.Combine(old, "content.txt")));
+        Assert.Empty(Directory.GetDirectories(LibrarySwap.WorkingRootFor(mods)!));
+    }
+
+    [Fact]
+    public void Recover_PutsBackAModAReplaceSetAsideBeforeTheNewOneLanded()
+    {
+        // A crash between the two moves leaves the user's only copy of the old mod in the working directory.
+        using var t = new TempDir();
+        string mods = Mods(t);
+        string working = LibrarySwap.WorkingRootFor(mods)!;
+        WriteMod(Path.Combine(working, LibrarySwap.RetiredPrefix + "abc", "jacket"), "v1");
+        WriteMod(Path.Combine(working, Guid.NewGuid().ToString("N") + "-jacket"), "v2 staged");
+
+        LibrarySwap.Recover(mods);
+
+        Assert.Equal("v1", File.ReadAllText(Path.Combine(mods, "jacket", "content.txt")));
+        Assert.False(Directory.Exists(working));
+    }
+
+    [Fact]
+    public void Recover_DiscardsASetAsideModOnceTheNewOneLanded()
+    {
+        using var t = new TempDir();
+        string mods = Mods(t);
+        string working = LibrarySwap.WorkingRootFor(mods)!;
+        WriteMod(Path.Combine(working, LibrarySwap.RetiredPrefix + "abc", "DISABLED_jacket"), "v1");
+        WriteMod(Path.Combine(mods, "DISABLED_jacket"), "v2");
+
+        LibrarySwap.Recover(mods);
+
+        Assert.Equal("v2", File.ReadAllText(Path.Combine(mods, "DISABLED_jacket", "content.txt")));
+        Assert.Single(Directory.GetDirectories(mods));
+        Assert.False(Directory.Exists(working));
+    }
+
     [Fact]
     public void Recover_OnAnAbsentModsFolder_IsANoOp()
     {

@@ -50,6 +50,7 @@ public sealed class ConfirmWindow : Window
 
     /// <summary>Show the confirmation modally over <paramref name="owner"/>; resolves to true if confirmed.</summary>
     public static Task<bool> Show(Window owner, string title, string message,
-        string confirmLabel = "OK", string cancelLabel = "Cancel", bool danger = false) =>
-        new ConfirmWindow(title, message, confirmLabel, cancelLabel, danger).ShowDialog<bool>(owner);
+        string? confirmLabel = null, string? cancelLabel = null, bool danger = false) =>
+        new ConfirmWindow(title, message, confirmLabel ?? Strings.ConfirmOk, cancelLabel ?? Strings.CancelButton, danger)
+            .ShowDialog<bool>(owner);
 }

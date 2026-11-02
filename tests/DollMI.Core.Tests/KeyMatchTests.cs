@@ -23,7 +23,7 @@ public class KeyMatchTests
     [Fact]
     public void Suggest_returns_a_close_key_for_a_typo()
     {
-        var keys = new[] { "Vesna@1.0", "Marlow@1.0", "Lenna@2.0" };
+        var keys = new[] { "Vesna@1.0", "Marlow@1.0", "Orrin@2.0" };
         var got = KeyMatch.Suggest("vesnu", keys);   // one-letter typo on the bare name
         Assert.Contains("Vesna@1.0", got);
     }

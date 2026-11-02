@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:DollMI.App.ViewModels"
+        xmlns:t="using:DollMI.App"
         x:Class="DollMI.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Width="940" Height="640"
@@ -52,7 +53,7 @@
 
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="20,0,0,0"
                     VerticalAlignment="Center">
-          <TextBlock Text="Game:" Foreground="{StaticResource HudSubtextBrush}" VerticalAlignment="Center" />
+          <TextBlock Text="{x:Static t:Strings.HeaderGameLabel}" Foreground="{StaticResource HudSubtextBrush}" VerticalAlignment="Center" />
           <TextBlock Text="{Binding GameStatusText}" VerticalAlignment="Center"
                      TextTrimming="CharacterEllipsis" MaxWidth="360"
                      ToolTip.Tip="{Binding GamePath}"
@@ -79,11 +80,11 @@
 
         <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
           <!-- Disabled it says which half is missing (ShowOnDisabled). -->
-          <Button Content="▶ Launch game" Command="{Binding LaunchGameCommand}" Classes="primary"
+          <Button Content="{x:Static t:Strings.LaunchGameButton}" Command="{Binding LaunchGameCommand}" Classes="primary"
                   IsEnabled="{Binding CanLaunchGame}"
                   ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding LaunchButtonTip}" />
-          <Button Content="Settings" Click="OnSettings" IsEnabled="{Binding !IsBusy}"
-                  ToolTip.Tip="Game folder and diagnostics" />
+          <Button Content="{x:Static t:Strings.SettingsButton}" Click="OnSettings" IsEnabled="{Binding !IsBusy}"
+                  ToolTip.Tip="{x:Static t:Strings.SettingsButtonTip}" />
         </StackPanel>
       </Grid>
     </Border>
@@ -102,26 +103,39 @@
                 Background="{StaticResource HudPanelBrush}" BorderBrush="{StaticResource HudBorderBrush}"
                 BorderThickness="1" CornerRadius="4">
           <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Grid.Column="0" Text="Game folder not found. Launch needs it." TextWrapping="Wrap"
+            <TextBlock Grid.Column="0" Text="{x:Static t:Strings.GameNotFoundStrip}" TextWrapping="Wrap"
                        Foreground="{StaticResource HudAmberBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
-            <Button Grid.Column="1" Content="Locate game…" Click="OnLocateGame" Classes="primary" />
+            <Button Grid.Column="1" Content="{x:Static t:Strings.LocateGameButton}" Click="OnLocateGame" Classes="primary" />
           </Grid>
         </Border>
 
-        <!-- "Your mods" header · Add + search -->
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,0,0,10">
-          <TextBlock Grid.Column="0" Text="Your mods" FontSize="15" FontWeight="SemiBold"
+        <!-- "Your mods" header · Add · Paste -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,0,0,8">
+          <TextBlock Grid.Column="0" Text="{x:Static t:Strings.LibraryTitle}" FontSize="15" FontWeight="SemiBold"
                      VerticalAlignment="Center" Foreground="{StaticResource HudTextBrush}" />
-          <TextBlock Grid.Column="1" Classes="pulse" Text="◌ working…" Margin="12,0,0,0"
+          <TextBlock Grid.Column="1" Classes="pulse" Text="{x:Static t:Strings.WorkingIndicator}" Margin="12,0,0,0"
                      IsVisible="{Binding IsBusy}" />
-          <Button Grid.Column="3" Content="Add mod…" Click="OnBrowse" IsEnabled="{Binding CanAddMod}"
-                  Classes="primary" Margin="0,0,8,0" />
-          <TextBox Grid.Column="4" Width="200" Watermark="Search…" Text="{Binding SearchText}" />
+          <Button Grid.Column="3" Content="{x:Static t:Strings.AddModButton}" Click="OnBrowse" IsEnabled="{Binding CanAddMod}"
+                  Classes="primary" />
+          <Button Grid.Column="4" Content="{x:Static t:Strings.PasteModButton}" Click="OnPasteMod" IsEnabled="{Binding CanAddMod}"
+                  Margin="8,0,0,0" ToolTip.Tip="{x:Static t:Strings.PasteModTip}" />
+        </Grid>
+
+        <!-- search · sort · character filter: the ways to find a mod, on one row -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,0,0,10">
+          <TextBox Grid.Column="0" MaxWidth="280" HorizontalAlignment="Left" Watermark="{x:Static t:Strings.SearchWatermark}"
+                   Text="{Binding SearchText}" />
+          <TextBlock Grid.Column="1" Text="{x:Static t:Strings.SortLabel}" Margin="12,0,6,0" VerticalAlignment="Center"
+                     Foreground="{StaticResource HudSubtextBrush}" />
+          <ComboBox Grid.Column="2" Width="150" ItemsSource="{Binding SortOptions}"
+                    SelectedIndex="{Binding SortIndex}" />
+          <ComboBox Grid.Column="3" Width="180" Margin="8,0,0,0" ItemsSource="{Binding CharacterFilters}"
+                    SelectedItem="{Binding SelectedCharacterFilter}" ToolTip.Tip="{x:Static t:Strings.CharacterFilterTip}" />
         </Grid>
 
         <!-- Empty hint -->
         <TextBlock DockPanel.Dock="Top" IsVisible="{Binding ShowEmptyHint}"
-                   Text="Drag a mod folder or zip anywhere on the window."
+                   Text="{x:Static t:Strings.EmptyLibraryHint}"
                    Foreground="{StaticResource HudSubtextBrush}" TextWrapping="Wrap" Margin="2,8" />
 
         <!-- Card grid -->
@@ -141,7 +155,7 @@
                     <!-- preview -->
                     <Panel Height="120" Background="{StaticResource HudPanelAltBrush}">
                       <Image Source="{Binding Preview}" Stretch="UniformToFill" IsVisible="{Binding HasPreview}" />
-                      <TextBlock Text="no preview" FontSize="11" HorizontalAlignment="Center"
+                      <TextBlock Text="{x:Static t:Strings.NoPreview}" FontSize="11" HorizontalAlignment="Center"
                                  VerticalAlignment="Center" Foreground="{StaticResource HudSubtextBrush}"
                                  IsVisible="{Binding !HasPreview}" />
                     </Panel>
@@ -162,15 +176,15 @@
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
                           <TextBlock Classes="pulse" Text="◌" IsVisible="{Binding IsBusy}" VerticalAlignment="Center" />
                           <Button Content="ⓘ" Click="OnShowDetails" Padding="8,4"
-                                  ToolTip.Tip="Details" />
-                          <Button Content="Activate" Command="{Binding ToggleCommand}" Classes="primary"
+                                  ToolTip.Tip="{x:Static t:Strings.DetailsTip}" />
+                          <Button Content="{x:Static t:Strings.ActivateButton}" Command="{Binding ToggleCommand}" Classes="primary"
                                   IsEnabled="{Binding CanToggle}" IsVisible="{Binding ShowActivate}" />
-                          <Button Content="Deactivate" Command="{Binding ToggleCommand}" Classes="accentOutline"
+                          <Button Content="{x:Static t:Strings.DeactivateButton}" Command="{Binding ToggleCommand}" Classes="accentOutline"
                                   IsEnabled="{Binding CanToggle}" IsVisible="{Binding ShowDeactivate}" />
-                          <Button Content="Delete" Click="OnRemoveCard" Classes="deleteCard"
+                          <Button Content="{x:Static t:Strings.DeleteButton}" Click="OnRemoveCard" Classes="deleteCard"
                                   Foreground="{StaticResource HudErrorBrush}"
                                   IsVisible="{Binding CanRemove}"
-                                  ToolTip.Tip="Delete this mod from the library (Shift-click skips the confirmation)" />
+                                  ToolTip.Tip="{x:Static t:Strings.DeleteCardTip}" />
                         </StackPanel>
                       </StackPanel>
                     </StackPanel>
@@ -202,19 +216,19 @@
                          FontSize="12" />
               <TextBlock IsVisible="{Binding DetailsCard.HasVersion}"
                          Foreground="{StaticResource HudSubtextBrush}" FontSize="12">
-                <Run Text="  ·  v" /><Run Text="{Binding DetailsCard.Version}" />
+                <Run Text="{x:Static t:Strings.DetailsVersionPrefix}" /><Run Text="{Binding DetailsCard.Version}" />
               </TextBlock>
             </StackPanel>
-            <TextBlock IsVisible="{Binding DetailsCard.HasAuthor}" FontSize="12"
-                       Foreground="{StaticResource HudSubtextBrush}">
-              <Run Text="by " /><Run Text="{Binding DetailsCard.Author}" />
-            </TextBlock>
+            <TextBlock Text="{Binding DetailsCard.GpuSkinningLine}" IsVisible="{Binding DetailsCard.HasGpuSkinningLine}"
+                       FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource HudAmberBrush}" />
+            <TextBlock Text="{Binding DetailsCard.AuthorLine}" IsVisible="{Binding DetailsCard.HasAuthor}" FontSize="12"
+                       Foreground="{StaticResource HudSubtextBrush}" />
 
             <Border Height="200" Background="{StaticResource HudPanelAltBrush}" CornerRadius="4">
               <Panel>
                 <Image Source="{Binding DetailsCard.Preview}" Stretch="Uniform"
                        IsVisible="{Binding DetailsCard.HasPreview}" />
-                <TextBlock Text="no preview" FontSize="11" HorizontalAlignment="Center"
+                <TextBlock Text="{x:Static t:Strings.NoPreview}" FontSize="11" HorizontalAlignment="Center"
                            VerticalAlignment="Center" Foreground="{StaticResource HudSubtextBrush}"
                            IsVisible="{Binding !DetailsCard.HasPreview}" />
               </Panel>
@@ -235,18 +249,20 @@
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-              <Button Content="Reveal folder" Click="OnRevealFolder" />
-              <Button Content="Delete" Click="OnRemoveFromLibrary" IsEnabled="{Binding DetailsCard.CanRemove}"
+              <Button Content="{x:Static t:Strings.RevealFolderButton}" Click="OnRevealFolder" />
+              <Button Content="{x:Static t:Strings.DeleteButton}" Click="OnRemoveFromLibrary" IsEnabled="{Binding DetailsCard.CanRemove}"
                       Foreground="{StaticResource HudErrorBrush}"
-                      ToolTip.Tip="Delete from the library." />
+                      ToolTip.Tip="{x:Static t:Strings.DrawerDeleteTip}" />
             </StackPanel>
           </StackPanel>
         </ScrollViewer>
       </Border>
 
-      <!-- ===== Toast (auto-dismisses; floats over the library, doesn't eat clicks) ===== -->
+      <!-- ===== Toast (floats over the library; a confirmation clears itself, a failure stays until
+           clicked, so the click is the one thing the toast eats) ===== -->
       <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,20"
-              IsHitTestVisible="False" MaxWidth="620"
+              MaxWidth="620" Cursor="Hand" PointerPressed="OnDismissNotice"
+              ToolTip.Tip="{x:Static t:Strings.DismissTip}"
               Background="{StaticResource HudPanelAltBrush}" BorderBrush="{StaticResource HudAccentDimBrush}"
               BorderThickness="1" CornerRadius="6" Padding="16,10"
               IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -254,13 +270,38 @@
       </Border>
     </Panel>
 
+    <!-- ===== Launch veil: the whole window, for as long as a launch is in flight. The loader's own console
+         takes the screen as it starts and the warmup is seconds of nothing happening, so the header line
+         alone read as a hang. ===== -->
+    <Border Grid.Row="0" Grid.RowSpan="3" Background="#CC0D0F12" IsVisible="{Binding IsLaunching}">
+      <Border HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,22" MinWidth="360"
+              Background="{StaticResource HudPanelBrush}" BorderBrush="{StaticResource HudAccentDimBrush}"
+              BorderThickness="1" CornerRadius="8">
+        <StackPanel Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+            <TextBlock Classes="pulse" Text="◌" FontSize="22" />
+            <TextBlock Text="{Binding LaunchStatus.Text}" FontSize="16" FontWeight="SemiBold"
+                       Foreground="{StaticResource HudTextBrush}" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="{x:Static t:Strings.LaunchVeilNote}" FontSize="12"
+                     Foreground="{StaticResource HudSubtextBrush}" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </Border>
+
     <!-- ===== Status bar ===== -->
     <Border Grid.Row="2" Background="{StaticResource HudPanelBrush}"
             BorderBrush="{StaticResource HudBorderBrush}" BorderThickness="0,1,0,0" Padding="16,6">
-      <Grid ColumnDefinitions="*,Auto">
+      <Grid ColumnDefinitions="Auto,*,Auto">
         <TextBlock Grid.Column="0" Text="{Binding StatusLine}" Foreground="{StaticResource HudSubtextBrush}"
                    VerticalAlignment="Center" />
-        <TextBlock Grid.Column="1" Text="{Binding HealthText}" Foreground="{StaticResource HudSubtextBrush}"
+        <!-- the GPU skinning warning: clicking it asks the same question an add asks -->
+        <Button Grid.Column="1" Content="{Binding GpuWarningText}" IsVisible="{Binding ShowGpuWarning}"
+                Click="OnGpuWarning" Margin="16,0" Padding="6,0" Background="Transparent" BorderThickness="0"
+                HorizontalAlignment="Left"
+                Foreground="{StaticResource HudAmberBrush}" Cursor="Hand"
+                ToolTip.Tip="{x:Static t:Strings.GpuWarningTip}" />
+        <TextBlock Grid.Column="2" Text="{Binding HealthText}" Foreground="{StaticResource HudSubtextBrush}"
                    VerticalAlignment="Center" />
       </Grid>
     </Border>

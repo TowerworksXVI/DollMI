@@ -44,6 +44,7 @@ public sealed partial class ModCardVm : ObservableObject, IDisposable
     // ---- details drawer ----------------------------------------------------
 
     public bool HasAuthor => !string.IsNullOrWhiteSpace(Entry.Author);
+    public string AuthorLine => Strings.DetailsAuthor(Entry.Author);
 
     /// <summary>A mod with no sidecar metadata has no version, and the drawer's version run is hidden rather
     /// than printing a bare "v".</summary>
@@ -67,6 +68,25 @@ public sealed partial class ModCardVm : ObservableObject, IDisposable
 
     public bool HasReadme => !string.IsNullOrWhiteSpace(Readme);
 
+    /// <summary>The drawer's GPU skinning line for a mod that needs it: when the setting is off, or when it
+    /// can't be read. Null when the mod doesn't need it or it is on. Shown whatever the user chose about being
+    /// asked: this is the one place that keeps saying it.</summary>
+    public string? GpuSkinningLine => !Entry.RequiresGpuSkinning ? null : _parent.GpuSkinning switch
+    {
+        { State: Core.GpuSkinningState.Off } => Strings.GpuLineOff,
+        { State: Core.GpuSkinningState.Unknown, Problem: var p } => Strings.GpuLineUnknown(p),
+        _ => null,
+    };
+
+    public bool HasGpuSkinningLine => GpuSkinningLine is not null;
+
+    /// <summary>The setting was re-read; the drawer line may change.</summary>
+    internal void RaiseGpuSkinning()
+    {
+        OnPropertyChanged(nameof(GpuSkinningLine));
+        OnPropertyChanged(nameof(HasGpuSkinningLine));
+    }
+
     /// <summary>Delete is offered for any card the app can point at one folder for. A DUPLICATE card is the
     /// exception: several folders carry the mod, so there is no single one to remove.</summary>
     public bool CanRemove => Entry.Status != LibraryStatus.Duplicate;
@@ -78,7 +98,7 @@ public sealed partial class ModCardVm : ObservableObject, IDisposable
         {
             var parts = new[] { Entry.Character, Entry.Outfit }.Where(s => !string.IsNullOrWhiteSpace(s));
             string s = string.Join(" · ", parts);
-            return string.IsNullOrEmpty(s) ? "Unknown" : s;
+            return string.IsNullOrEmpty(s) ? Strings.SubtitleUnknown : s;
         }
     }
 
@@ -87,6 +107,16 @@ public sealed partial class ModCardVm : ObservableObject, IDisposable
     /// <summary>The badge text. The colour (via <see cref="BadgeBrush"/>) carries severity, so the word is
     /// just the state — no glyph to restate it.</summary>
     public string StatusText => Entry.Status switch
+    {
+        LibraryStatus.Active => Strings.StatusActive,
+        LibraryStatus.Off => Strings.StatusInactive,
+        LibraryStatus.Duplicate => Strings.StatusDuplicate,
+        _ => DiagnosticsStatus,
+    };
+
+    /// <summary>The state as the diagnostics snapshot records it: the English badge word in every UI language,
+    /// since the snapshot is pasted into help threads.</summary>
+    public string DiagnosticsStatus => Entry.Status switch
     {
         LibraryStatus.Active => "ACTIVE",
         LibraryStatus.Off => "INACTIVE",
@@ -127,12 +157,12 @@ public sealed partial class ModCardVm : ObservableObject, IDisposable
 
     /// <summary>An always-visible one-liner on a DUPLICATE card; the tooltip names the colliding folders.</summary>
     public string DuplicateLine => Entry.Status == LibraryStatus.Duplicate
-        ? $"In {Entry.DuplicateFolders.Count} library folders. Delete all but one to use it"
+        ? Strings.DuplicateLine(Entry.DuplicateFolders.Count)
         : "";
 
     /// <summary>For a DUPLICATE card: the colliding library folders to resolve.</summary>
     public string? DuplicateTooltip => Entry.DuplicateFolders.Count > 0
-        ? $"This mod is in {Entry.DuplicateFolders.Count} folders:\n{string.Join("\n", Entry.DuplicateFolders)}"
+        ? Strings.DuplicateTooltip(Entry.DuplicateFolders.Count, string.Join("\n", Entry.DuplicateFolders))
         : null;
 
     public Bitmap? Preview { get; }

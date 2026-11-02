@@ -74,6 +74,20 @@ internal static class SingleInstance
         return true;
     }
 
+    /// <summary>Give up the primary role before this process starts its replacement: the mutex handle is
+    /// closed, so the new copy creates the name afresh and claims it instead of handing its launch to this
+    /// closing one. The pipe server is left to die with the process; the new copy's server retries until it
+    /// has. Called on the thread that claimed the role, which is the one that owns the mutex.</summary>
+    public static void Release()
+    {
+        if (_mutex is null) return;
+        try { _mutex.ReleaseMutex(); }
+        catch (ApplicationException) { /* not owned: this process claimed the role past a stale mutex */ }
+        _mutex.Dispose();
+        _mutex = null;
+        IsPrimary = false;
+    }
+
     /// <summary>Wire the running app's forwarder (activate) and drain anything the server received before the
     /// UI was ready. Called once, from app startup.</summary>
     public static void SetForward(Action<string[]> forward)

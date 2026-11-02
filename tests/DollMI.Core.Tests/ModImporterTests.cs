@@ -272,6 +272,7 @@ public class ModImporterTests
         var outcome = importer.Import(second);
 
         Assert.False(outcome.Accepted);
+        Assert.True(outcome.NameTaken);
         Assert.Contains("already in your library", Assert.Single(outcome.Issues));
         Assert.Equal("data", File.ReadAllText(Path.Combine(mods, "DISABLED_Cool Jacket", "body.buf")));
     }
@@ -287,7 +288,55 @@ public class ModImporterTests
         var outcome = new ModImporter(mods).Import(LooseMod(t, "Cool Jacket"));
 
         Assert.False(outcome.Accepted);
+        Assert.True(outcome.NameTaken);
         Assert.Contains("already in your library", Assert.Single(outcome.Issues));
+    }
+
+    [Theory]
+    [InlineData("Cool Jacket", "Cool Jacket")]
+    [InlineData("DISABLED_Cool Jacket", "DISABLED_Cool Jacket")]
+    public void A_replace_brings_the_new_version_in_and_keeps_the_mods_on_off_state(string existing, string expected)
+    {
+        using var t = new TempDir();
+        string mods = ModsDir(t);
+        string old = Path.Combine(mods, existing);
+        Directory.CreateDirectory(old);
+        File.WriteAllText(Path.Combine(old, "body.buf"), "old");
+
+        var outcome = new ModImporter(mods).Import(LooseMod(t, "Cool Jacket"), replace: true);
+
+        Assert.True(outcome.Accepted);
+        Assert.True(outcome.Replaced);
+        Assert.Equal(new[] { expected }, Directory.GetDirectories(mods).Select(Path.GetFileName).ToArray());
+        Assert.Equal("data", File.ReadAllText(Path.Combine(mods, expected, "body.buf")));
+    }
+
+    [Fact]
+    public void A_replace_never_picks_between_two_folders_claiming_the_name()
+    {
+        using var t = new TempDir();
+        string mods = ModsDir(t);
+        Directory.CreateDirectory(Path.Combine(mods, "Cool Jacket"));
+        Directory.CreateDirectory(Path.Combine(mods, "DISABLED_Cool Jacket"));
+
+        var outcome = new ModImporter(mods).Import(LooseMod(t, "Cool Jacket"), replace: true);
+
+        Assert.False(outcome.Accepted);
+        Assert.False(outcome.NameTaken);
+        Assert.Equal(2, Directory.GetDirectories(mods).Length);
+    }
+
+    [Fact]
+    public void Asking_for_a_replace_when_the_name_is_free_is_a_plain_import()
+    {
+        using var t = new TempDir();
+        string mods = ModsDir(t);
+
+        var outcome = new ModImporter(mods).Import(LooseMod(t, "Cool Jacket"), replace: true);
+
+        Assert.True(outcome.Accepted);
+        Assert.False(outcome.Replaced);
+        Assert.True(Directory.Exists(Path.Combine(mods, "DISABLED_Cool Jacket")));
     }
 
     // ---- names that a folder cannot carry ------------------------------------
@@ -327,6 +376,7 @@ public class ModImporterTests
         Assert.Equal("jacket", ModImporter.SanitizeKey("DISABLED_DISABLED_jacket"));
         Assert.Equal("jacket", ModImporter.SanitizeKey(".DISABLED_.jacket"));
         Assert.Equal("jacket", ModImporter.SanitizeKey("DISABLED/jacket"));   // the slash becomes the prefix
+        Assert.Equal("jacket", ModImporter.SanitizeKey("Disabled jacket"));   // the host would skip it as named
         Assert.Equal("", ModImporter.SanitizeKey("..."));                     // nothing left: the caller refuses
     }
 

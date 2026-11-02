@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -39,16 +41,44 @@ public partial class MainWindow : Window
     }
 
     private static void OnDragOver(object? sender, DragEventArgs e) =>
-        e.DragEffects = e.Data.Contains(DataFormats.Files) ? DragDropEffects.Copy : DragDropEffects.None;
+        e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None;
 
     private async void OnDrop(object? sender, DragEventArgs e)
     {
         if (DataContext is not MainWindowViewModel vm) return;
-        var files = e.Data.GetFiles();
+        // Files and folders alike: a mod is dropped as either.
+        var files = e.DataTransfer.TryGetFiles();
         if (files is null) return;
         var paths = files.Select(f => f.TryGetLocalPath()).Where(p => p is not null).Select(p => p!).ToList();
-        if (paths.Count > 0) await vm.ImportFilesAsync(paths);
+        // Shift held on the drop replaces same-named mods without asking, as Shift-click deletes without asking.
+        bool skipAsk = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+        if (paths.Count > 0)
+            await vm.ImportFilesAsync(paths, skipAsk ? _ => Task.FromResult(true) : AskReplace, AskGpuSkinning);
     }
+
+    /// <summary>The question asked when mods need GPU skinning and it is off.</summary>
+    private Task<GpuSkinningChoice> AskGpuSkinning(IReadOnlyList<string> names) => GpuSkinningPrompt.Show(this, names);
+
+    /// <summary>The status bar's GPU skinning warning: ask the same question about the active mods that need it.</summary>
+    private async void OnGpuWarning(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel vm || vm.ActiveGpuModNames is not { Count: > 0 } names) return;
+        await vm.ApplyGpuSkinningChoiceAsync(await AskGpuSkinning(names));
+    }
+
+    /// <summary>The one question before a batch import replaces mods already in the library.</summary>
+    private Task<bool> AskReplace(IReadOnlyList<string> names)
+    {
+        string body = names.Count == 1
+            ? Strings.ReplaceBodyOne(names[0])
+            : Strings.ReplaceBodyOther(names.Count, Quoted(names));
+        return ConfirmWindow.Show(this, Strings.ReplaceTitle, body + "\n\n" + Strings.ReplaceShiftHint,
+            confirmLabel: Strings.ReplaceConfirm);
+    }
+
+    /// <summary>Mod names as a sentence lists them, each quoted.</summary>
+    internal static string Quoted(IEnumerable<string> names) =>
+        string.Join(Core.CoreStrings.NameSeparator, names.Select(n => Strings.QuotedName(n)));
 
     /// <summary>Add mod… — pick one or more zipped mods to import. A mod folder is added by dropping it on
     /// the window; the file picker can't select folders.</summary>
@@ -57,24 +87,64 @@ public partial class MainWindow : Window
         if (DataContext is not MainWindowViewModel vm) return;
         var picked = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Add a mod",
+            Title = Strings.AddModPickerTitle,
             AllowMultiple = true,
             FileTypeFilter = new[]
             {
-                new FilePickerFileType("Zipped mod") { Patterns = new[] { "*.zip" } },
+                new FilePickerFileType(Strings.ZippedModFilter) { Patterns = new[] { "*.zip" } },
             },
         });
         var paths = picked.Select(f => f.TryGetLocalPath()).Where(p => p is not null).Select(p => p!).ToList();
-        if (paths.Count > 0) await vm.ImportFilesAsync(paths);
+        if (paths.Count > 0) await vm.ImportFilesAsync(paths, AskReplace, AskGpuSkinning);
     }
 
-    /// <summary>Settings — game folder (re-pick, validated) and diagnostics. Applies a changed game folder
-    /// through the VM (which persists it and re-renders).</summary>
+    /// <summary>Paste mod… — make a mod from pasted ini text, then add it like any other.</summary>
+    private async void OnPasteMod(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel vm) return;
+        if (await PasteModWindow.Show(this, vm.LibraryCharacters) is { } pasted)
+            await vm.PasteModAsync(pasted.Name, pasted.Character, pasted.IniText, AskReplace, AskGpuSkinning);
+    }
+
+    /// <summary>Settings — language, game folder (re-pick, validated), 3DMigoto, GPU skinning and diagnostics.
+    /// Applies each change through the VM (which persists it and re-renders).</summary>
     private async void OnSettings(object? sender, RoutedEventArgs e)
     {
         if (DataContext is not MainWindowViewModel vm) return;
-        var newGame = await SettingsWindow.Show(this, vm.GamePath, vm.BuildDiagnostics);
-        if (!string.IsNullOrEmpty(newGame)) vm.SetGameDir(newGame);
+        vm.RefreshGpuSkinning();
+        var gpuIn = vm.GpuSkinning.State;
+        var result = await SettingsWindow.Show(this, vm.GamePath, vm.HostSettings, vm.GpuSkinning,
+            vm.AskGpuSkinning, vm.GpuSkinningSetTo, vm.Language, vm.BuildDiagnostics);
+        bool gameChanged = !string.IsNullOrEmpty(result.GameDir);
+        if (gameChanged) vm.SetGameDir(result.GameDir!);
+        vm.SetHostSettings(result.Host);
+        vm.SetAskGpuSkinning(result.AskGpuSkinning);
+        // The switch showed the game folder Settings opened on; a newly picked folder is read afresh instead.
+        if (!gameChanged && result.GpuSkinning is { } on && on != (gpuIn == Core.GpuSkinningState.On))
+            await vm.SetGpuSkinningAsync(on);
+        if (result.Language is { } language && vm.SetLanguage(language))
+            await OfferLanguageRestartAsync(language);
+    }
+
+    /// <summary>After Settings stored a language this launch isn't running in: ask, in the new language, to
+    /// restart into it, and on a yes close so <see cref="Program"/> starts the app again. No question appears
+    /// when this process cannot start itself again; the Language card's hint is then the cue.</summary>
+    private async Task OfferLanguageRestartAsync(string language)
+    {
+        if (!Program.CanRelaunch(System.Environment.ProcessPath)) return;
+        string In(string key) => Core.Text.Catalog.In(language, Strings.Rm, key);
+        bool restart = await ConfirmWindow.Show(this, In(nameof(Strings.RestartLanguageTitle)),
+            In(nameof(Strings.RestartLanguageBody)), confirmLabel: In(nameof(Strings.RestartLanguageConfirm)),
+            cancelLabel: In(nameof(Strings.RestartLanguageLater)));
+        if (!restart) return;
+        App.RestartRequested = true;
+        Close();
+    }
+
+    private void OnDismissNotice(object? sender, PointerPressedEventArgs e)
+    {
+        (DataContext as MainWindowViewModel)?.DismissNotice();
+        e.Handled = true;
     }
 
     // ---- details drawer (ⓘ) ------------------------------------------------
@@ -101,8 +171,8 @@ public partial class MainWindow : Window
     {
         if (DataContext is not MainWindowViewModel vm || vm.DetailsCard is not { } card) return;
         if (!card.CanRemove) return;
-        bool ok = await ConfirmWindow.Show(this, "Delete mod", DeleteConfirmBody(card),
-            confirmLabel: "Delete", danger: true);
+        bool ok = await ConfirmWindow.Show(this, Strings.DeleteTitle, DeleteConfirmBody(card),
+            confirmLabel: Strings.DeleteButton, danger: true);
         if (ok) await vm.RemoveFromLibraryAsync(card);
     }
 
@@ -110,8 +180,8 @@ public partial class MainWindow : Window
 
     /// <summary>An active mod is one the game would load right now, so the confirm says so before it goes.</summary>
     private static string DeleteConfirmBody(ModCardVm card) => card.IsOn
-        ? $"\"{card.Name}\" is active. Delete it from the library? Its folder is removed from disk."
-        : $"Delete \"{card.Name}\" from the library? Its folder is removed from disk.";
+        ? Strings.DeleteBodyActive(card.Name)
+        : Strings.DeleteBody(card.Name);
 
     /// <summary>Card "Delete" click: confirm, then run the same removal the details drawer uses.
     /// (A shift-click never reaches here — the tunnel handler below swallows the press.)</summary>
@@ -119,7 +189,7 @@ public partial class MainWindow : Window
     {
         if (DataContext is not MainWindowViewModel vm || (sender as Control)?.DataContext is not ModCardVm card) return;
         if (!card.CanRemove) return;
-        bool ok = await ConfirmWindow.Show(this, "Delete mod", DeleteConfirmBody(card), confirmLabel: "Delete", danger: true);
+        bool ok = await ConfirmWindow.Show(this, Strings.DeleteTitle, DeleteConfirmBody(card), confirmLabel: Strings.DeleteButton, danger: true);
         if (ok) await vm.RemoveFromLibraryAsync(card);
     }
 
@@ -153,7 +223,7 @@ public partial class MainWindow : Window
         if (DataContext is not MainWindowViewModel vm) return;
         var picked = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
-            Title = "Locate the GIRLS' FRONTLINE 2 install folder",
+            Title = Strings.LocateGamePickerTitle,
             AllowMultiple = false,
         });
         var path = picked.FirstOrDefault()?.TryGetLocalPath();

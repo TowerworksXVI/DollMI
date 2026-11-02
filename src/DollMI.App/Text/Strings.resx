@@ -1,0 +1,685 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivateButton" xml:space="preserve">
+    <value>Activate</value>
+    <comment>surface: button · where: mod card, turns the mod on · budget: short</comment>
+  </data>
+  <data name="ActivateFailed" xml:space="preserve">
+    <value>Couldn't activate {0}. {1}</value>
+    <comment>surface: error · where: toast, after turning a mod on failed · params: {0}=mod name; {1}=the reason · budget: sentence</comment>
+  </data>
+  <data name="AddModButton" xml:space="preserve">
+    <value>Add mod…</value>
+    <comment>surface: button · where: main window, library heading row · budget: short</comment>
+  </data>
+  <data name="AddModPickerTitle" xml:space="preserve">
+    <value>Add a mod</value>
+    <comment>surface: title · where: file picker opened by Add mod · budget: short</comment>
+  </data>
+  <data name="AllCharacters" xml:space="preserve">
+    <value>All characters</value>
+    <comment>surface: label · where: main window, character filter menu item · budget: short</comment>
+  </data>
+  <data name="AlreadyGone" xml:space="preserve">
+    <value>{0} was already gone from the library.</value>
+    <comment>surface: note · where: toast, after a delete found nothing to delete · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="AskGpuHint" xml:space="preserve">
+    <value>Off when GPU skinning is turned on some other way.</value>
+    <comment>surface: note · where: Settings window, GPU skinning card switch explanation · budget: sentence</comment>
+  </data>
+  <data name="AskGpuLabel" xml:space="preserve">
+    <value>Ask when an added mod needs it</value>
+    <comment>surface: label · where: Settings window, GPU skinning card switch · budget: short</comment>
+  </data>
+  <data name="BrowseButton" xml:space="preserve">
+    <value>Browse…</value>
+    <comment>surface: button · where: Settings window, game folder card · budget: short</comment>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>surface: button · where: a confirmation or the Paste mod window, closes with nothing done · budget: short</comment>
+  </data>
+  <data name="CantAdd" xml:space="preserve">
+    <value>Can't add {0}. {1}</value>
+    <comment>surface: error · where: toast, a mod that was not added · params: {0}=mod name; {1}=the reasons · budget: sentence</comment>
+  </data>
+  <data name="CharacterFilterTip" xml:space="preserve">
+    <value>Show one character's mods</value>
+    <comment>surface: tooltip · where: main window, character filter menu · budget: short</comment>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
+    <comment>surface: button · where: Settings window, saves and closes · budget: short</comment>
+  </data>
+  <data name="ConfirmOk" xml:space="preserve">
+    <value>OK</value>
+    <comment>surface: button · where: a confirmation, confirms · budget: short</comment>
+  </data>
+  <data name="CopyDiagnosticsButton" xml:space="preserve">
+    <value>Copy diagnostics</value>
+    <comment>surface: button · where: Settings window, Support card · budget: short</comment>
+  </data>
+  <data name="CouldntDeleteCause" xml:space="preserve">
+    <value>Couldn't delete {0}. {1}</value>
+    <comment>surface: error · where: toast, after a delete failed · params: {0}=mod name; {1}=the reason · budget: sentence</comment>
+  </data>
+  <data name="CouldntDeleteFolder" xml:space="preserve">
+    <value>Couldn't delete {0}. Its folder could not be deleted. {1}</value>
+    <comment>surface: error · where: toast, after a delete failed · params: {0}=mod name; {1}=the system's reason · budget: sentence</comment>
+  </data>
+  <data name="DataDirUnwritable" xml:space="preserve">
+    <value>DollMI can't save its settings here. Move the DollMI folder somewhere it can write, not Program Files.</value>
+    <comment>surface: error · where: toast, when DollMI's own folder can't be written · budget: sentence</comment>
+  </data>
+  <data name="DeactivateButton" xml:space="preserve">
+    <value>Deactivate</value>
+    <comment>surface: button · where: mod card, turns the mod off · budget: short</comment>
+  </data>
+  <data name="DeactivateFailed" xml:space="preserve">
+    <value>Couldn't deactivate {0}. {1}</value>
+    <comment>surface: error · where: toast, after turning a mod off failed · params: {0}=mod name; {1}=the reason · budget: sentence</comment>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>Delete "{0}" from the library? Its folder is removed from disk.</value>
+    <comment>surface: confirmation · where: confirmation before deleting an inactive mod · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="DeleteBodyActive" xml:space="preserve">
+    <value>"{0}" is active. Delete it from the library? Its folder is removed from disk.</value>
+    <comment>surface: confirmation · where: confirmation before deleting an active mod · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>Delete</value>
+    <comment>surface: button · where: mod card, details drawer and the delete confirmation · budget: short</comment>
+  </data>
+  <data name="DeleteCardTip" xml:space="preserve">
+    <value>Delete this mod from the library (Shift-click skips the confirmation)</value>
+    <comment>surface: tooltip · where: mod card, Delete button · budget: sentence</comment>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Delete mod</value>
+    <comment>surface: title · where: confirmation before a delete · budget: short</comment>
+  </data>
+  <data name="DeletedFromLibrary" xml:space="preserve">
+    <value>Deleted {0} from the library.</value>
+    <comment>surface: note · where: toast, after a delete · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="DetailsAuthor" xml:space="preserve">
+    <value>by {0}</value>
+    <comment>surface: label · where: details drawer, the mod's author · params: {0}=author name · budget: short</comment>
+  </data>
+  <data name="DetailsTip" xml:space="preserve">
+    <value>Details</value>
+    <comment>surface: tooltip · where: mod card, the details button · budget: short</comment>
+  </data>
+  <data name="DetailsVersionPrefix" xml:space="preserve">
+    <value>  ·  v</value>
+    <comment>surface: label · where: details drawer, before the mod's version number · budget: short</comment>
+  </data>
+  <data name="DismissTip" xml:space="preserve">
+    <value>Click to dismiss</value>
+    <comment>surface: tooltip · where: main window, the toast · budget: short</comment>
+  </data>
+  <data name="DrawerDeleteTip" xml:space="preserve">
+    <value>Delete from the library.</value>
+    <comment>surface: tooltip · where: details drawer, Delete button · budget: sentence</comment>
+  </data>
+  <data name="DuplicateLine" xml:space="preserve">
+    <value>In {0} library folders. Delete all but one to use it</value>
+    <comment>surface: note · where: mod card, a mod in more than one folder · params: {0}=count of folders, two or more · budget: sentence</comment>
+  </data>
+  <data name="DuplicateTooltip" xml:space="preserve">
+    <value>This mod is in {0} folders:
+{1}</value>
+    <comment>surface: tooltip · where: mod card, a mod in more than one folder · params: {0}=count of folders, two or more; {1}=the folders, one per line · budget: paragraph</comment>
+  </data>
+  <data name="EmptyLibraryHint" xml:space="preserve">
+    <value>Drag a mod folder or zip anywhere on the window.</value>
+    <comment>surface: empty-state · where: main window, the empty library · budget: sentence</comment>
+  </data>
+  <data name="GameFolderCard" xml:space="preserve">
+    <value>Game folder</value>
+    <comment>surface: title · where: Settings window, card header · budget: short</comment>
+  </data>
+  <data name="GameFolderSessionOnly" xml:space="preserve">
+    <value>Game folder set for this session. {0}</value>
+    <comment>surface: error · where: toast, after the game folder could not be remembered · params: {0}=why it wasn't saved · budget: paragraph</comment>
+  </data>
+  <data name="GameFolderWatermark" xml:space="preserve">
+    <value>Paste or Browse to the game folder</value>
+    <comment>surface: label · where: Settings window, game folder box placeholder · budget: short</comment>
+  </data>
+  <data name="GameNotFoundStrip" xml:space="preserve">
+    <value>Game folder not found. Launch needs it.</value>
+    <comment>surface: note · where: main window, strip above the library when the game is not located · budget: sentence</comment>
+  </data>
+  <data name="GpuCard" xml:space="preserve">
+    <value>GPU skinning</value>
+    <comment>surface: title · where: Settings window, card header · budget: short</comment>
+  </data>
+  <data name="GpuChoiceSessionOnly" xml:space="preserve">
+    <value>GPU skinning choice set for this session. {0}</value>
+    <comment>surface: error · where: toast, after the GPU skinning question's answer could not be remembered · params: {0}=why it wasn't saved · budget: paragraph</comment>
+  </data>
+  <data name="GpuDontAskAgain" xml:space="preserve">
+    <value>Don't ask again</value>
+    <comment>surface: button · where: question when added mods need GPU skinning · budget: short</comment>
+  </data>
+  <data name="GpuLineOff" xml:space="preserve">
+    <value>⚠ Needs GPU skinning, which is off. Turn it on in Settings.</value>
+    <comment>surface: note · where: details drawer, a mod that needs GPU skinning · budget: sentence</comment>
+  </data>
+  <data name="GpuLineUnknown" xml:space="preserve">
+    <value>⚠ Needs GPU skinning. DollMI can't tell whether it's on. {0}</value>
+    <comment>surface: note · where: details drawer, a mod that needs GPU skinning · params: {0}=why the setting can't be read · budget: sentence</comment>
+  </data>
+  <data name="GpuNoGameFolderToast" xml:space="preserve">
+    <value>Couldn't {0} GPU skinning: no game folder is set. Set it in Settings.</value>
+    <comment>surface: error · where: toast, after GPU skinning failed to change · params: {0}=turn on or turn off · budget: sentence</comment>
+  </data>
+  <data name="GpuNotNow" xml:space="preserve">
+    <value>Not now</value>
+    <comment>surface: button · where: question when added mods need GPU skinning · budget: short</comment>
+  </data>
+  <data name="GpuNowOff" xml:space="preserve">
+    <value>GPU skinning is off. The change takes effect the next time the game starts.</value>
+    <comment>surface: note · where: toast, after GPU skinning was turned off · budget: sentence</comment>
+  </data>
+  <data name="GpuNowOffSessionOnly" xml:space="preserve">
+    <value>GPU skinning is off. {0}</value>
+    <comment>surface: error · where: toast, after GPU skinning was turned off but the choice could not be remembered · params: {0}=why it wasn't saved · budget: paragraph</comment>
+  </data>
+  <data name="GpuNowOn" xml:space="preserve">
+    <value>GPU skinning is on. The change takes effect the next time the game starts.</value>
+    <comment>surface: note · where: toast, after GPU skinning was turned on · budget: sentence</comment>
+  </data>
+  <data name="GpuNowOnSessionOnly" xml:space="preserve">
+    <value>GPU skinning is on. {0}</value>
+    <comment>surface: error · where: toast, after GPU skinning was turned on but the choice could not be remembered · params: {0}=why it wasn't saved · budget: paragraph</comment>
+  </data>
+  <data name="GpuPromptMany" xml:space="preserve">
+    <value>{0} mods need GPU skinning, which is off: {1}.</value>
+    <comment>surface: confirmation · where: question when added mods need GPU skinning · params: {0}=count of mods, two or more; {1}=the quoted mod names · budget: paragraph</comment>
+  </data>
+  <data name="GpuPromptOne" xml:space="preserve">
+    <value>'{0}' needs GPU skinning, which is off.</value>
+    <comment>surface: confirmation · where: question when an added mod needs GPU skinning · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="GpuPromptQuestion" xml:space="preserve">
+    <value>{0} Turn it on? The change takes effect the next time the game starts.</value>
+    <comment>surface: confirmation · where: question when added mods need GPU skinning · params: {0}=which mods need it, a sentence · budget: paragraph</comment>
+  </data>
+  <data name="GpuPromptTitle" xml:space="preserve">
+    <value>GPU skinning</value>
+    <comment>surface: title · where: question when added mods need GPU skinning · budget: short</comment>
+  </data>
+  <data name="GpuTurnOn" xml:space="preserve">
+    <value>Turn on</value>
+    <comment>surface: button · where: question when added mods need GPU skinning · budget: short</comment>
+  </data>
+  <data name="GpuTurnedOffOutside" xml:space="preserve">
+    <value>GPU skinning was turned off outside DollMI. A game update can do this.</value>
+    <comment>surface: note · where: Settings window, GPU skinning card · budget: sentence</comment>
+  </data>
+  <data name="GpuWarningTip" xml:space="preserve">
+    <value>Turn GPU skinning on, or choose not to be asked</value>
+    <comment>surface: tooltip · where: status bar, GPU skinning warning · budget: short</comment>
+  </data>
+  <data name="GpuWarning_One" xml:space="preserve">
+    <value>⚠ GPU skinning is off, and an active mod needs it</value>
+    <comment>surface: status · where: status bar, clickable warning · budget: short</comment>
+  </data>
+  <data name="GpuWarning_Other" xml:space="preserve">
+    <value>⚠ GPU skinning is off, and {0} active mods need it</value>
+    <comment>surface: status · where: status bar, clickable warning · params: {0}=count of active mods that need it · budget: short</comment>
+  </data>
+  <data name="HeaderGameLabel" xml:space="preserve">
+    <value>Game:</value>
+    <comment>surface: label · where: main window header, before the game folder · budget: short</comment>
+  </data>
+  <data name="HealthConfigMissing" xml:space="preserve">
+    <value>✗ 3DMigoto config missing · reinstall DollMI</value>
+    <comment>surface: status · where: status bar, 3DMigoto health · budget: short</comment>
+  </data>
+  <data name="HealthFilesMissing" xml:space="preserve">
+    <value>✗ 3DMigoto files missing · reinstall DollMI</value>
+    <comment>surface: status · where: status bar, 3DMigoto health · budget: short</comment>
+  </data>
+  <data name="HealthHookNotSet" xml:space="preserve">
+    <value>⚠ 3DMigoto hook not set · mods may not load</value>
+    <comment>surface: status · where: status bar, 3DMigoto health · budget: short</comment>
+  </data>
+  <data name="HealthReady" xml:space="preserve">
+    <value>✓ 3DMigoto ready</value>
+    <comment>surface: status · where: status bar, 3DMigoto health · budget: short</comment>
+  </data>
+  <data name="HostSettingsApplied" xml:space="preserve">
+    <value>3DMigoto settings applied. Press F10 in game to pick them up.</value>
+    <comment>surface: note · where: toast, after Settings changed 3DMigoto settings · budget: sentence</comment>
+  </data>
+  <data name="HostSettingsSessionOnly" xml:space="preserve">
+    <value>3DMigoto settings applied for this session. {0}</value>
+    <comment>surface: error · where: toast, after 3DMigoto settings could not be remembered · params: {0}=why they weren't saved · budget: paragraph</comment>
+  </data>
+  <data name="HuntingHudHint" xml:space="preserve">
+    <value>Off, Numpad 0 brings it up when you want it.</value>
+    <comment>surface: note · where: Settings window, 3DMigoto card switch explanation · budget: sentence</comment>
+  </data>
+  <data name="HuntingHudLabel" xml:space="preserve">
+    <value>Show the hunting HUD from launch</value>
+    <comment>surface: label · where: Settings window, 3DMigoto card switch · budget: short</comment>
+  </data>
+  <data name="ImportAddedCount" xml:space="preserve">
+    <value>Added {0} mods.</value>
+    <comment>surface: note · where: toast, after several mods were added · params: {0}=count of mods, two or more · budget: sentence</comment>
+  </data>
+  <data name="ImportAddedNamed" xml:space="preserve">
+    <value>Added {0}.</value>
+    <comment>surface: note · where: toast, after one mod was added · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="ImportFileFailed" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>surface: error · where: toast, a mod that failed to add · params: {0}=file name; {1}=the system's reason · budget: sentence</comment>
+  </data>
+  <data name="ImportReplacedCount" xml:space="preserve">
+    <value>Replaced {0} mods with their new versions.</value>
+    <comment>surface: note · where: toast, after several mods were replaced · params: {0}=count of mods, two or more · budget: sentence</comment>
+  </data>
+  <data name="ImportReplacedNamed" xml:space="preserve">
+    <value>Replaced {0} with the new version.</value>
+    <comment>surface: note · where: toast, after one mod was replaced · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="ImportSkippedFiles_One" xml:space="preserve">
+    <value>{0}: skipped {1} unexpected file.</value>
+    <comment>surface: note · where: toast, after a mod was added · params: {0}=mod name; {1}=count of files, one · budget: sentence</comment>
+  </data>
+  <data name="ImportSkippedFiles_Other" xml:space="preserve">
+    <value>{0}: skipped {1} unexpected files.</value>
+    <comment>surface: note · where: toast, after a mod was added · params: {0}=mod name; {1}=count of files · budget: sentence</comment>
+  </data>
+  <data name="IssueSeparator" xml:space="preserve">
+    <value>; </value>
+    <comment>surface: other · where: toast, between the reasons a mod was not added · budget: short</comment>
+  </data>
+  <data name="KeptNames_One" xml:space="preserve">
+    <value>Kept {0} as it was.</value>
+    <comment>surface: note · where: toast, after the replace question was declined · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="KeptNames_Other" xml:space="preserve">
+    <value>Kept {0} as they were.</value>
+    <comment>surface: note · where: toast, after the replace question was declined · params: {0}=mod names · budget: sentence</comment>
+  </data>
+  <data name="LanguageNotSaved" xml:space="preserve">
+    <value>The language choice wasn't saved. {0}</value>
+    <comment>surface: error · where: toast, after Settings' language could not be remembered · params: {0}=why it wasn't saved · budget: paragraph</comment>
+  </data>
+  <data name="LaunchGameAlreadyRunning" xml:space="preserve">
+    <value>Game is already running</value>
+    <comment>surface: status · where: header launch line · budget: short</comment>
+  </data>
+  <data name="LaunchGameAlreadyRunningDetail" xml:space="preserve">
+    <value>This 3DMigoto starts the game itself and was already running, so both were already up.</value>
+    <comment>surface: tooltip · where: header launch line tooltip · budget: sentence</comment>
+  </data>
+  <data name="LaunchGameButton" xml:space="preserve">
+    <value>▶ Launch game</value>
+    <comment>surface: button · where: main window header · budget: short</comment>
+  </data>
+  <data name="LaunchGameDidntLaunch" xml:space="preserve">
+    <value>Game didn't launch</value>
+    <comment>surface: status · where: header launch line, a failed launch stage · budget: short</comment>
+  </data>
+  <data name="LaunchGameLaunched" xml:space="preserve">
+    <value>Game launched</value>
+    <comment>surface: status · where: header launch line · budget: short</comment>
+  </data>
+  <data name="LaunchGateGameRunning" xml:space="preserve">
+    <value>The game is already running.</value>
+    <comment>surface: tooltip · where: main window, disabled Launch game button while the launched game runs · budget: sentence</comment>
+  </data>
+  <data name="LaunchGateNoGame" xml:space="preserve">
+    <value>Game not located. Use Locate game…</value>
+    <comment>surface: tooltip · where: main window, disabled Launch game button · budget: sentence</comment>
+  </data>
+  <data name="LaunchGateNoLoader" xml:space="preserve">
+    <value>3DMigoto files missing. Reinstall DollMI.</value>
+    <comment>surface: tooltip · where: main window, disabled Launch game button · budget: sentence</comment>
+  </data>
+  <data name="LaunchGateReady" xml:space="preserve">
+    <value>Start 3DMigoto, then the game.</value>
+    <comment>surface: tooltip · where: main window, Launch game button · budget: sentence</comment>
+  </data>
+  <data name="LaunchLaunchingGame" xml:space="preserve">
+    <value>Launching the game…</value>
+    <comment>surface: status · where: header launch line and launch veil · budget: short</comment>
+  </data>
+  <data name="LaunchLoaderStartsGame" xml:space="preserve">
+    <value>3DMigoto is starting the game</value>
+    <comment>surface: status · where: header launch line · budget: short</comment>
+  </data>
+  <data name="LaunchLoaderStartsGameDetail" xml:space="preserve">
+    <value>This 3DMigoto starts the game itself, so DollMI didn't start a second copy.</value>
+    <comment>surface: tooltip · where: header launch line tooltip · budget: sentence</comment>
+  </data>
+  <data name="LaunchMigotoAlreadyRunning" xml:space="preserve">
+    <value>3DMigoto already running. Warming up…</value>
+    <comment>surface: status · where: header launch line and launch veil · budget: short</comment>
+  </data>
+  <data name="LaunchMigotoDidntStart" xml:space="preserve">
+    <value>3DMigoto didn't start</value>
+    <comment>surface: status · where: header launch line, a failed launch stage · budget: short</comment>
+  </data>
+  <data name="LaunchMigotoNotElevated" xml:space="preserve">
+    <value>3DMigoto didn't elevate</value>
+    <comment>surface: status · where: header launch line, a failed launch stage · budget: short</comment>
+  </data>
+  <data name="LaunchMigotoNotElevatedDetail" xml:space="preserve">
+    <value>The Windows permission prompt went unanswered. The game was not launched.</value>
+    <comment>surface: tooltip · where: header launch line tooltip · budget: sentence</comment>
+  </data>
+  <data name="LaunchMigotoStopped" xml:space="preserve">
+    <value>3DMigoto stopped</value>
+    <comment>surface: status · where: header launch line, a failed launch stage · budget: short</comment>
+  </data>
+  <data name="LaunchMigotoStoppedDetail" xml:space="preserve">
+    <value>Closed before the game started. The game was not launched.</value>
+    <comment>surface: tooltip · where: header launch line tooltip · budget: sentence</comment>
+  </data>
+  <data name="LaunchMigotoUp" xml:space="preserve">
+    <value>3DMigoto is up. Warming up…</value>
+    <comment>surface: status · where: header launch line and launch veil · budget: short</comment>
+  </data>
+  <data name="LaunchNoExe" xml:space="preserve">
+    <value>No game executable</value>
+    <comment>surface: status · where: header launch line, a failed launch stage · budget: short</comment>
+  </data>
+  <data name="LaunchNoExeDetail" xml:space="preserve">
+    <value>No game executable under {0}. Set the game folder in Settings.</value>
+    <comment>surface: tooltip · where: header launch line tooltip · params: {0}=game folder path · budget: sentence</comment>
+  </data>
+  <data name="LaunchNotLaunched" xml:space="preserve">
+    <value>{0} · game not launched</value>
+    <comment>surface: status · where: header launch line, a failed launch stage · params: {0}=what failed · budget: short</comment>
+  </data>
+  <data name="LaunchStartingMigoto" xml:space="preserve">
+    <value>Starting 3DMigoto…</value>
+    <comment>surface: status · where: header launch line and launch veil · budget: short</comment>
+  </data>
+  <data name="LaunchVeilNote" xml:space="preserve">
+    <value>The black 3DMigoto window is normal. Leave it open.</value>
+    <comment>surface: note · where: main window, the veil shown while a launch runs · budget: sentence</comment>
+  </data>
+  <data name="LaunchWaitingPermission" xml:space="preserve">
+    <value>Waiting for the Windows permission prompt…</value>
+    <comment>surface: status · where: header launch line and launch veil · budget: short</comment>
+  </data>
+  <data name="LibraryTitle" xml:space="preserve">
+    <value>Your mods</value>
+    <comment>surface: title · where: main window, library heading · budget: short</comment>
+  </data>
+  <data name="LocateGameButton" xml:space="preserve">
+    <value>Locate game…</value>
+    <comment>surface: button · where: main window, strip above the library · budget: short</comment>
+  </data>
+  <data name="LocateGamePickerTitle" xml:space="preserve">
+    <value>Locate the GIRLS' FRONTLINE 2 install folder</value>
+    <comment>surface: title · where: folder picker opened by Locate game and by Settings' Browse · budget: short</comment>
+  </data>
+  <data name="LockBusy" xml:space="preserve">
+    <value>Another operation is in progress. Try again in a moment.</value>
+    <comment>surface: error · where: toast, when another operation holds the library · budget: sentence</comment>
+  </data>
+  <data name="MigotoCardNote" xml:space="preserve">
+    <value>Takes effect on Close. In game, F10 reloads the change; F6 turns every mod off and on.</value>
+    <comment>surface: note · where: Settings window, 3DMigoto card · budget: sentence</comment>
+  </data>
+  <data name="NoCharacter" xml:space="preserve">
+    <value>No character</value>
+    <comment>surface: label · where: main window, character filter menu item for mods naming none · budget: short</comment>
+  </data>
+  <data name="NoGameFolderFound" xml:space="preserve">
+    <value>No game folder found</value>
+    <comment>surface: label · where: main window header, in place of the game folder · budget: short</comment>
+  </data>
+  <data name="NoPreview" xml:space="preserve">
+    <value>no preview</value>
+    <comment>surface: label · where: mod card and details drawer, in place of the preview image · budget: short</comment>
+  </data>
+  <data name="NotAGameInstall" xml:space="preserve">
+    <value>Not a GF2 install. {0}</value>
+    <comment>surface: error · where: toast, after Locate game picked a wrong folder · params: {0}=why the folder was refused · budget: sentence</comment>
+  </data>
+  <data name="OverlayInfoHint" xml:space="preserve">
+    <value>Hashes and draw counts for what the HUD has selected.</value>
+    <comment>surface: note · where: Settings window, 3DMigoto card switch explanation · budget: sentence</comment>
+  </data>
+  <data name="OverlayInfoLabel" xml:space="preserve">
+    <value>Show extra detail on the hunting HUD</value>
+    <comment>surface: label · where: Settings window, 3DMigoto card switch · budget: short</comment>
+  </data>
+  <data name="PasteAddButton" xml:space="preserve">
+    <value>Add</value>
+    <comment>surface: button · where: Paste mod window, adds the mod · budget: short</comment>
+  </data>
+  <data name="PasteCharacterLabel" xml:space="preserve">
+    <value>Character</value>
+    <comment>surface: label · where: Paste mod window, field label · budget: short</comment>
+  </data>
+  <data name="PasteCharacterWatermark" xml:space="preserve">
+    <value>Optional</value>
+    <comment>surface: label · where: Paste mod window, character box placeholder · budget: short</comment>
+  </data>
+  <data name="PasteIniLabel" xml:space="preserve">
+    <value>Ini text</value>
+    <comment>surface: label · where: Paste mod window, field label · budget: short</comment>
+  </data>
+  <data name="PasteModButton" xml:space="preserve">
+    <value>Paste mod…</value>
+    <comment>surface: button · where: main window, library heading row · budget: short</comment>
+  </data>
+  <data name="PasteModTip" xml:space="preserve">
+    <value>Make a mod from ini text, such as a hide override</value>
+    <comment>surface: tooltip · where: main window, Paste mod button · budget: sentence</comment>
+  </data>
+  <data name="PasteNameLabel" xml:space="preserve">
+    <value>Name</value>
+    <comment>surface: label · where: Paste mod window, field label · budget: short</comment>
+  </data>
+  <data name="PasteNameWatermark" xml:space="preserve">
+    <value>The name the card shows</value>
+    <comment>surface: label · where: Paste mod window, name box placeholder · budget: short</comment>
+  </data>
+  <data name="PasteOffNote" xml:space="preserve">
+    <value>The mod is added off, like every new mod.</value>
+    <comment>surface: note · where: Paste mod window, under the ini box · budget: sentence</comment>
+  </data>
+  <data name="PasteTitle" xml:space="preserve">
+    <value>Paste mod</value>
+    <comment>surface: title · where: Paste mod window · budget: short</comment>
+  </data>
+  <data name="PasteWriteFailed" xml:space="preserve">
+    <value>Couldn't add '{0}': couldn't write it to the temporary folder. {1}</value>
+    <comment>surface: error · where: toast, after Paste mod failed · params: {0}=mod name; {1}=the system's reason · budget: sentence</comment>
+  </data>
+  <data name="PickedFolder" xml:space="preserve">
+    <value>{0}
+Picked: {1}</value>
+    <comment>surface: error · where: Settings window, game folder error after Browse · params: {0}=why the folder was refused; {1}=the folder picked · budget: paragraph</comment>
+  </data>
+  <data name="QuotedName" xml:space="preserve">
+    <value>'{0}'</value>
+    <comment>surface: label · where: a mod name inside a sentence · params: {0}=mod name · budget: short</comment>
+  </data>
+  <data name="RecoveryPendingNotice" xml:space="preserve">
+    <value>Another operation is in progress, so a just-added mod may not appear yet. Reopen DollMI once it finishes, or activate/deactivate a mod to re-check.</value>
+    <comment>surface: note · where: toast at startup, when another operation holds the library · budget: paragraph</comment>
+  </data>
+  <data name="ReplaceBodyOne" xml:space="preserve">
+    <value>Replace '{0}' with the new version? It stays on or off as it is now.</value>
+    <comment>surface: confirmation · where: confirmation before adding replaces one mod · params: {0}=mod name · budget: sentence</comment>
+  </data>
+  <data name="ReplaceBodyOther" xml:space="preserve">
+    <value>Replace {0} mods with their new versions? {1} each stay on or off as they are now.</value>
+    <comment>surface: confirmation · where: confirmation before adding replaces several mods · params: {0}=count of mods, two or more; {1}=the quoted mod names · budget: paragraph</comment>
+  </data>
+  <data name="ReplaceConfirm" xml:space="preserve">
+    <value>Replace</value>
+    <comment>surface: button · where: confirmation before adding replaces mods · budget: short</comment>
+  </data>
+  <data name="ReplaceShiftHint" xml:space="preserve">
+    <value>Hold Shift while dropping to skip this question.</value>
+    <comment>surface: confirmation · where: confirmation before adding replaces mods, last line · budget: sentence</comment>
+  </data>
+  <data name="ReplaceTitle" xml:space="preserve">
+    <value>Replace mod</value>
+    <comment>surface: title · where: confirmation before adding replaces mods · budget: short</comment>
+  </data>
+  <data name="RestartLanguageBody" xml:space="preserve">
+    <value>The new language takes effect after a restart.</value>
+    <comment>surface: confirmation · where: confirmation after Settings saves a different language · budget: sentence</comment>
+  </data>
+  <data name="RestartLanguageConfirm" xml:space="preserve">
+    <value>Restart</value>
+    <comment>surface: button · where: confirmation after Settings saves a different language, restarts the app · budget: short</comment>
+  </data>
+  <data name="RestartLanguageLater" xml:space="preserve">
+    <value>Later</value>
+    <comment>surface: button · where: confirmation after Settings saves a different language, keeps the app running · budget: short</comment>
+  </data>
+  <data name="RestartLanguageTitle" xml:space="preserve">
+    <value>Restart DollMI?</value>
+    <comment>surface: title · where: confirmation after Settings saves a different language · budget: short</comment>
+  </data>
+  <data name="RevealFolderButton" xml:space="preserve">
+    <value>Reveal folder</value>
+    <comment>surface: button · where: details drawer, opens the mod's folder · budget: short</comment>
+  </data>
+  <data name="SearchWatermark" xml:space="preserve">
+    <value>Search…</value>
+    <comment>surface: label · where: main window, search box placeholder · budget: short</comment>
+  </data>
+  <data name="SettingsButton" xml:space="preserve">
+    <value>Settings</value>
+    <comment>surface: button · where: main window header, opens Settings · budget: short</comment>
+  </data>
+  <data name="SettingsButtonTip" xml:space="preserve">
+    <value>Game folder and diagnostics</value>
+    <comment>surface: tooltip · where: main window header, Settings button · budget: short</comment>
+  </data>
+  <data name="SettingsLanguageHint" xml:space="preserve">
+    <value>Applies the next time DollMI starts.</value>
+    <comment>surface: note · where: Settings window, Language card · budget: sentence</comment>
+  </data>
+  <data name="SettingsLanguageLabel" xml:space="preserve">
+    <value>Language</value>
+    <comment>surface: title · where: Settings window, Language card header · budget: short</comment>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+    <comment>surface: title · where: Settings window · budget: short</comment>
+  </data>
+  <data name="ShowWarningsHint" xml:space="preserve">
+    <value>Mod conflicts and unknown entries, for a few seconds after the game starts and after each F10. They go to d3d11_log.txt either way.</value>
+    <comment>surface: note · where: Settings window, 3DMigoto card switch explanation · budget: paragraph</comment>
+  </data>
+  <data name="ShowWarningsLabel" xml:space="preserve">
+    <value>Show 3DMigoto's warnings on screen</value>
+    <comment>surface: label · where: Settings window, 3DMigoto card switch · budget: short</comment>
+  </data>
+  <data name="SortActiveFirst" xml:space="preserve">
+    <value>Active first</value>
+    <comment>surface: label · where: main window, sort menu item · budget: short</comment>
+  </data>
+  <data name="SortCharacter" xml:space="preserve">
+    <value>Character</value>
+    <comment>surface: label · where: main window, sort menu item · budget: short</comment>
+  </data>
+  <data name="SortLabel" xml:space="preserve">
+    <value>Sort</value>
+    <comment>surface: label · where: main window, before the sort menu · budget: short</comment>
+  </data>
+  <data name="SortName" xml:space="preserve">
+    <value>Name</value>
+    <comment>surface: label · where: main window, sort menu item · budget: short</comment>
+  </data>
+  <data name="SortRecentlyAdded" xml:space="preserve">
+    <value>Recently added</value>
+    <comment>surface: label · where: main window, sort menu item · budget: short</comment>
+  </data>
+  <data name="SortSessionOnly" xml:space="preserve">
+    <value>Sort set for this session. {0}</value>
+    <comment>surface: error · where: toast, after the sort could not be remembered · params: {0}=why it wasn't saved · budget: paragraph</comment>
+  </data>
+  <data name="StatusActive" xml:space="preserve">
+    <value>ACTIVE</value>
+    <comment>surface: label · where: mod card state badge · budget: short</comment>
+  </data>
+  <data name="StatusDuplicate" xml:space="preserve">
+    <value>DUPLICATE</value>
+    <comment>surface: label · where: mod card state badge · budget: short</comment>
+  </data>
+  <data name="StatusInactive" xml:space="preserve">
+    <value>INACTIVE</value>
+    <comment>surface: label · where: mod card state badge · budget: short</comment>
+  </data>
+  <data name="StatusModCount_One" xml:space="preserve">
+    <value>{0} mod · {1} active</value>
+    <comment>surface: status · where: status bar, library count · params: {0}=count of mods, one; {1}=count of active mods · budget: short</comment>
+  </data>
+  <data name="StatusModCount_Other" xml:space="preserve">
+    <value>{0} mods · {1} active</value>
+    <comment>surface: status · where: status bar, library count · params: {0}=count of mods; {1}=count of active mods · budget: short</comment>
+  </data>
+  <data name="StatusNoMods" xml:space="preserve">
+    <value>No mods yet</value>
+    <comment>surface: status · where: status bar, the empty library · budget: short</comment>
+  </data>
+  <data name="SubtitleUnknown" xml:space="preserve">
+    <value>Unknown</value>
+    <comment>surface: label · where: mod card and details drawer, when a mod names no character or outfit · budget: short</comment>
+  </data>
+  <data name="SupportCard" xml:space="preserve">
+    <value>Support</value>
+    <comment>surface: title · where: Settings window, card header · budget: short</comment>
+  </data>
+  <data name="SupportNote" xml:space="preserve">
+    <value>Copies a redacted summary to paste into a help thread. No account name or personal paths.</value>
+    <comment>surface: note · where: Settings window, Support card · budget: sentence</comment>
+  </data>
+  <data name="UseGpuHint" xml:space="preserve">
+    <value>Some mods need it. The game's settings file is backed up before every change. Takes effect the next time the game starts.</value>
+    <comment>surface: note · where: Settings window, GPU skinning card switch explanation · budget: paragraph</comment>
+  </data>
+  <data name="UseGpuLabel" xml:space="preserve">
+    <value>Use GPU skinning</value>
+    <comment>surface: label · where: Settings window, GPU skinning card switch · budget: short</comment>
+  </data>
+  <data name="VersionLine" xml:space="preserve">
+    <value>DollMI {0}</value>
+    <comment>surface: label · where: Settings window, bottom line · params: {0}=version number · budget: short</comment>
+  </data>
+  <data name="WorkingIndicator" xml:space="preserve">
+    <value>◌ working…</value>
+    <comment>surface: status · where: main window, beside the library heading while a job runs · budget: short</comment>
+  </data>
+  <data name="WrongFolderHint" xml:space="preserve">
+    <value>Select the folder that contains GF2_Exilium.exe.</value>
+    <comment>surface: error · where: Settings window, game folder error · budget: sentence</comment>
+  </data>
+  <data name="ZippedModFilter" xml:space="preserve">
+    <value>Zipped mod</value>
+    <comment>surface: label · where: file picker opened by Add mod, the file type · budget: short</comment>
+  </data>
+</root>

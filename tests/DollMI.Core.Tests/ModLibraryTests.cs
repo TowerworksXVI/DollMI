@@ -63,6 +63,38 @@ public class ModLibraryTests
         Assert.Equal(LibraryStatus.Off, card.Status);
     }
 
+    [Theory]
+    [InlineData("DISABLEDCool Jacket")]
+    [InlineData("DISABLED Cool Jacket")]
+    [InlineData("disabled_Cool Jacket")]
+    [InlineData("Disabled-Cool Jacket")]
+    public void Any_name_the_host_skips_reads_off_under_the_mods_own_name(string folder)
+    {
+        // The host's exclude_recursive = DISABLED* is caseless and needs no separator, so every one of these
+        // is skipped in game; the card has to say so rather than show it active.
+        using var t = new TempDir();
+        var lib = At(t);
+        WriteMod(lib.ModsDir, folder);
+
+        var card = Assert.Single(lib.Cards());
+
+        Assert.Equal("Cool Jacket", card.Key);
+        Assert.False(card.Enabled);
+    }
+
+    [Fact]
+    public void A_hand_named_disabled_folder_turns_on_under_the_mods_own_name()
+    {
+        using var t = new TempDir();
+        var lib = At(t);
+        WriteMod(lib.ModsDir, "DISABLED jacket");
+
+        Assert.True(lib.SetEnabled("jacket", true).Ok);
+
+        Assert.True(Directory.Exists(Path.Combine(lib.ModsDir, "jacket")));
+        Assert.True(Assert.Single(lib.Cards()).Enabled);
+    }
+
     [Fact]
     public void The_sidecar_names_the_card_when_the_mod_ships_one()
     {

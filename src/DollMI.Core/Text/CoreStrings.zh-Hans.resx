@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArchiveEmptyEntryName" xml:space="preserve">
+    <value>条目名称为空</value>
+  </data>
+  <data name="ArchiveInvalidZip" xml:space="preserve">
+    <value>不是有效的Zip压缩包：{0}</value>
+  </data>
+  <data name="ArchiveKindUnsupported" xml:space="preserve">
+    <value>不支持{0}压缩包。请将Mod重新保存为.zip。</value>
+  </data>
+  <data name="ArchiveSuspiciousRatio" xml:space="preserve">
+    <value>“{0}”的压缩比可疑（可能是Zip炸弹）</value>
+  </data>
+  <data name="ArchiveSymlink" xml:space="preserve">
+    <value>不允许符号链接条目：{0}</value>
+  </data>
+  <data name="ArchiveTooLarge" xml:space="preserve">
+    <value>解压后超过{0}MB（可能是Zip炸弹）</value>
+  </data>
+  <data name="ArchiveTooManyEntries" xml:space="preserve">
+    <value>条目过多（{0} &gt; {1}）；可能是Zip炸弹</value>
+  </data>
+  <data name="ArchiveZipSlip" xml:space="preserve">
+    <value>条目路径超出了压缩包目录（zip-slip）：{0}</value>
+  </data>
+  <data name="DatesSaveFailed" xml:space="preserve">
+    <value>无法将各Mod的添加时间保存到“{0}”：{1}“最近添加”排序只保留到DollMI关闭为止。请让DollMI文件夹可写以保留它。</value>
+  </data>
+  <data name="GameBusySteer" xml:space="preserve">
+    <value>游戏似乎正在运行。请关闭游戏后重试。</value>
+  </data>
+  <data name="GpuFileMissing" xml:space="preserve">
+    <value>游戏文件夹中找不到游戏的{0}文件。</value>
+  </data>
+  <data name="GpuFileUnrecognized" xml:space="preserve">
+    <value>游戏的设置文件不是DollMI能识别的文件</value>
+  </data>
+  <data name="GpuNoGameFolder" xml:space="preserve">
+    <value>未设置游戏文件夹。请在设置中设定。</value>
+  </data>
+  <data name="GpuReadFailed" xml:space="preserve">
+    <value>无法读取游戏的{0}文件：{1}</value>
+  </data>
+  <data name="GpuSetBackupFailed" xml:space="preserve">
+    <value>无法{0}GPU蒙皮：无法将游戏的{1}文件备份到“{2}”。{3}未做任何更改。</value>
+  </data>
+  <data name="GpuSetFileMissing" xml:space="preserve">
+    <value>无法{0}GPU蒙皮：游戏文件夹中找不到游戏的{1}文件。</value>
+  </data>
+  <data name="GpuSetGameRunning" xml:space="preserve">
+    <value>游戏运行时无法{0}GPU蒙皮。请关闭游戏后重试。</value>
+  </data>
+  <data name="GpuSetProblem" xml:space="preserve">
+    <value>无法{0}GPU蒙皮：{1}。未做任何更改。</value>
+  </data>
+  <data name="GpuSetReadFailed" xml:space="preserve">
+    <value>无法{0}GPU蒙皮：无法读取游戏的{1}文件。{2}</value>
+  </data>
+  <data name="GpuSetUnverified" xml:space="preserve">
+    <value>GPU蒙皮可能未正确更改。更改前的文件已保存在“{0}”。</value>
+  </data>
+  <data name="GpuSetWriteFailed" xml:space="preserve">
+    <value>无法{0}GPU蒙皮：无法写入游戏的{1}文件。{2}未做任何更改。</value>
+  </data>
+  <data name="GpuValueUnexpected" xml:space="preserve">
+    <value>游戏的GPU蒙皮设置包含意外的值（{0}）</value>
+  </data>
+  <data name="GpuVerbTurnOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="GpuVerbTurnOn" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="HostIniMissing" xml:space="preserve">
+    <value>在{0}找不到3DMigoto的配置文件。</value>
+  </data>
+  <data name="HostIniWriteFailed" xml:space="preserve">
+    <value>无法写入3DMigoto的配置文件（{0}）。该设置未生效。</value>
+  </data>
+  <data name="ImportFolderTooLarge" xml:space="preserve">
+    <value>该文件夹中的Mod文件超过{0}MB。</value>
+  </data>
+  <data name="ImportFolderTooManyEntries" xml:space="preserve">
+    <value>该文件夹包含超过{0}个文件和文件夹。</value>
+  </data>
+  <data name="ImportNameInLibraryMany" xml:space="preserve">
+    <value>“{0}”在你的Mod库中出现了{1}次。请只保留一个，然后再次添加。</value>
+  </data>
+  <data name="ImportNameTaken" xml:space="preserve">
+    <value>“{0}”已在你的Mod库中。</value>
+  </data>
+  <data name="ImportNoUsableName" xml:space="preserve">
+    <value>该Mod的文件夹没有可用的名称。</value>
+  </data>
+  <data name="ImportNothingAtPath" xml:space="preserve">
+    <value>该路径下没有可导入的内容。</value>
+  </data>
+  <data name="KeyMatchDidYouMean" xml:space="preserve">
+    <value>你是不是要找：{0}？</value>
+  </data>
+  <data name="LaunchDirectNote" xml:space="preserve">
+    <value>已直接启动游戏。这是Steam安装，但没有appmanifest指向它的文件夹，因此无法应用防止重复启动的处理。</value>
+  </data>
+  <data name="LibraryDuplicateFolders" xml:space="preserve">
+    <value>“{0}”对应{1}个文件夹；请只保留一个后重试：{2}</value>
+  </data>
+  <data name="LibraryNotInLibrary" xml:space="preserve">
+    <value>不在Mod库中：{0}。{1}</value>
+  </data>
+  <data name="LocateFolderMissing" xml:space="preserve">
+    <value>该文件夹不存在。请选择包含GF2_Exilium.exe的文件夹。</value>
+  </data>
+  <data name="LocateNoFolder" xml:space="preserve">
+    <value>未提供文件夹。</value>
+  </data>
+  <data name="LocateNotGameFolder" xml:space="preserve">
+    <value>该文件夹不是少女前线2：追放的安装文件夹。请选择包含GF2_Exilium.exe的文件夹。</value>
+  </data>
+  <data name="NameSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="PasteBeforeSection" xml:space="preserve">
+    <value>第{0}行位于所有[节]之前。请以一行[节]开头。</value>
+  </data>
+  <data name="PasteEmptySection" xml:space="preserve">
+    <value>第{0}行的节名称为空。请把名称写在[和]之间。</value>
+  </data>
+  <data name="PasteNeedsName" xml:space="preserve">
+    <value>请为Mod命名。</value>
+  </data>
+  <data name="PasteNeedsText" xml:space="preserve">
+    <value>请粘贴Mod的ini文本。</value>
+  </data>
+  <data name="PasteNoClosingBracket" xml:space="preserve">
+    <value>第{0}行缺少右方括号]。请在节名称后加上一个。</value>
+  </data>
+  <data name="PasteNoSection" xml:space="preserve">
+    <value>文本中没有[节]。请从第一行[节]开始粘贴完整的ini。</value>
+  </data>
+  <data name="SentenceEnd" xml:space="preserve">
+    <value>。</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>无法将设置保存到“{0}”（{1}）。这些设置仅在本次运行中有效；请让数据文件夹可写（未满且非只读），以便下次启动时保留。</value>
+  </data>
+</root>

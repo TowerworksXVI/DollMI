@@ -71,17 +71,17 @@ public static class SecureArchive
         // current 7z libraries also carry an open advisory).
         if (NonZipArchiveKind(archivePath) is { } kind)
             throw new PackageRejectedException(
-                $"{kind} archives aren't supported. Re-save the mod as a .zip.");
+                CoreStrings.ArchiveKindUnsupported(kind));
 
         ZipArchive zip;
         try { zip = ZipFile.OpenRead(archivePath); }
-        catch (InvalidDataException e) { throw new PackageRejectedException($"not a valid zip archive: {e.Message}"); }
+        catch (InvalidDataException e) { throw new PackageRejectedException(CoreStrings.ArchiveInvalidZip(e.Message)); }
 
         using (zip)
         {
             if (zip.Entries.Count > lim.MaxEntries)
                 throw new PackageRejectedException(
-                    $"too many entries ({zip.Entries.Count} > {lim.MaxEntries}); possible zip bomb");
+                    CoreStrings.ArchiveTooManyEntries(zip.Entries.Count, lim.MaxEntries));
 
             var written = new List<string>();
             var skipped = new List<string>();
@@ -92,7 +92,7 @@ public static class SecureArchive
                 if (entry.Name.Length == 0) continue;          // directory entry
                 if (IsMacResourceFork(entry.FullName)) continue;
                 if (IsSymlink(entry))
-                    throw new PackageRejectedException($"symlink entries are not allowed: {entry.FullName}");
+                    throw new PackageRejectedException(CoreStrings.ArchiveSymlink(entry.FullName));
 
                 string target = ResolveWithinDest(destFull, entry.FullName);
 
@@ -107,7 +107,7 @@ public static class SecureArchive
                 if (entry.CompressedLength > 0 && entry.Length > lim.RatioFloor &&
                     entry.Length / entry.CompressedLength > lim.MaxRatio)
                     throw new PackageRejectedException(
-                        $"suspicious compression ratio in '{entry.FullName}' (possible zip bomb)");
+                        CoreStrings.ArchiveSuspiciousRatio(entry.FullName));
 
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                 total = ExtractEntry(entry, target, total, lim);
@@ -140,7 +140,7 @@ public static class SecureArchive
         {
             try { File.Delete(target); } catch { /* best-effort; caller extracts to a throwaway dir */ }
             throw new PackageRejectedException(
-                $"package exceeds {lim.MaxTotalUncompressed / (1024 * 1024)} MB uncompressed (possible zip bomb)");
+                CoreStrings.ArchiveTooLarge(lim.MaxTotalUncompressed / (1024 * 1024)));
         }
         return total;
     }
@@ -150,14 +150,14 @@ public static class SecureArchive
     private static string ResolveWithinDest(string destFull, string entryName)
     {
         if (string.IsNullOrWhiteSpace(entryName))
-            throw new PackageRejectedException("empty entry name");
+            throw new PackageRejectedException(CoreStrings.ArchiveEmptyEntryName);
 
         string combined = Path.GetFullPath(Path.Combine(destFull, entryName));
         string prefix = destFull.EndsWith(Path.DirectorySeparatorChar)
             ? destFull
             : destFull + Path.DirectorySeparatorChar;
         if (!combined.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-            throw new PackageRejectedException($"entry path escapes the package directory (zip-slip): {entryName}");
+            throw new PackageRejectedException(CoreStrings.ArchiveZipSlip(entryName));
         return combined;
     }
 

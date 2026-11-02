@@ -9,18 +9,19 @@ namespace DollMI.Core.Library;
 
 /// <summary>
 /// Adding a mod to the library — a zip (extracted through the hardened <see cref="SecureArchive"/>) or a
-/// folder dropped on the window. Either way the mod lands as one folder in the host's mods tree, carrying the
-/// disabled prefix: an import turns nothing on, so the user's first sight of a new mod is a card they choose
-/// to enable.
+/// folder dropped on the window. Either way the mod lands as one folder in the host's mods tree. A new mod
+/// carries the disabled prefix: adding one turns nothing on, so the user's first sight of it is a card they
+/// choose to enable.
 ///
 /// <para>A dropped folder is untrusted for the same reasons a zip is — it was unpacked from one somewhere else
 /// — so both routes go through the same gate before anything reaches the library: the extension allowlist,
 /// the entry-count and total-size caps, and a refusal to follow reparse points. What the gate turned away is
 /// reported, never silently dropped.</para>
 ///
-/// <para>Nothing already in the library is ever overwritten. A mod whose name is already taken is refused and
-/// says so — the existing folder may be a different author's mod under the same name, and this app cannot
-/// tell which one the user meant to keep.</para>
+/// <para>A mod whose name is already taken replaces the one there only when the caller asks for it: the
+/// existing folder may be a different author's mod under the same name, and only the user can say which one
+/// to keep. Without that, the import is refused with <see cref="ImportOutcome.NameTaken"/> set, so a
+/// front-end can ask and import again. A replace keeps the old mod's on/off state.</para>
 /// </summary>
 public sealed class ModImporter
 {
@@ -46,31 +47,40 @@ public sealed class ModImporter
     {
         /// <summary>The imported mod's display name, or null when the import was refused.</summary>
         public string? Name => Entry?.Name;
+
+        /// <summary>Refused only because one mod in the library already has this name; importing again with
+        /// replace asked for would replace it.</summary>
+        public bool NameTaken { get; init; }
+
+        /// <summary>Accepted by replacing the mod that had this name.</summary>
+        public bool Replaced { get; init; }
     }
 
     /// <summary>
     /// Import one mod from a zip or a folder. Both are staged into a throwaway dir through the import gate
     /// first; the user's own copy is never moved. The staged copy is then swapped into the mods folder under
-    /// the disabled prefix. A refusal (bad archive, a folder over the caps, a name already in the library)
-    /// leaves the library untouched and returns the reasons. Throws only on an unexpected I/O failure.
+    /// the disabled prefix, or, with <paramref name="replace"/>, in place of the mod already holding its name,
+    /// in that mod's on/off state. A refusal (bad archive, a folder over the caps, a name already in the
+    /// library without <paramref name="replace"/>) leaves the library untouched and returns the reasons.
+    /// Throws only on an unexpected I/O failure.
     /// </summary>
-    public ImportOutcome Import(string path)
+    public ImportOutcome Import(string path, bool replace = false)
     {
         // Reconcile any crash-interrupted swap before touching the library (under the caller's loader lock).
         // Reads never do this — recovery is a mutation, so it belongs on the locked write paths only.
         LibrarySwap.Recover(_modsDir);
 
-        if (Directory.Exists(path)) return ImportFolder(path);
+        if (Directory.Exists(path)) return ImportFolder(path, replace);
 
         if (!File.Exists(path))
-            return Reject(NameOf(path), new[] { "there's nothing at that path to import." });
+            return Reject(NameOf(path), new[] { CoreStrings.ImportNothingAtPath });
 
-        return ImportArchive(path);
+        return ImportArchive(path, replace);
     }
 
     /// <summary>Import a dropped folder: gated copy into a throwaway dir, then the shared commit. The name
     /// comes from the dropped folder itself unless it turns out to be a wrapper around a single one.</summary>
-    private ImportOutcome ImportFolder(string path)
+    private ImportOutcome ImportFolder(string path, bool replace)
     {
         string temp = TempDir();
         try
@@ -90,14 +100,14 @@ public sealed class ModImporter
             string key = string.Equals(root, Path.GetFullPath(temp), StringComparison.OrdinalIgnoreCase)
                 ? FolderNameOf(path)
                 : Path.GetFileName(root);
-            return Commit(root, skipped, key);
+            return Commit(root, skipped, key, replace);
         }
         finally { TryDeleteDir(temp); }
     }
 
     /// <summary>Import a zip: extract through <see cref="SecureArchive"/> into a throwaway dir, then the
     /// shared commit.</summary>
-    private ImportOutcome ImportArchive(string path)
+    private ImportOutcome ImportArchive(string path, bool replace)
     {
         string temp = TempDir();
         try
@@ -115,7 +125,7 @@ public sealed class ModImporter
             string key = string.Equals(root, Path.GetFullPath(temp), StringComparison.OrdinalIgnoreCase)
                 ? NameOf(path)
                 : Path.GetFileName(root);
-            return Commit(root, skipped, key);
+            return Commit(root, skipped, key, replace);
         }
         finally { TryDeleteDir(temp); }
     }
@@ -178,7 +188,7 @@ public sealed class ModImporter
                 total += info.Length;
                 if (total > lim.MaxTotalUncompressed)
                     throw new PackageRejectedException(
-                        $"that folder holds more than {lim.MaxTotalUncompressed / (1024 * 1024)} MB of mod files.");
+                        CoreStrings.ImportFolderTooLarge(lim.MaxTotalUncompressed / (1024 * 1024)));
 
                 string target = Path.Combine(destDir, rel);
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
@@ -192,7 +202,7 @@ public sealed class ModImporter
     private static void CountEntry(ref int entries, ArchiveLimits lim)
     {
         if (++entries > lim.MaxEntries)
-            throw new PackageRejectedException($"that folder holds more than {lim.MaxEntries} files and folders.");
+            throw new PackageRejectedException(CoreStrings.ImportFolderTooManyEntries(lim.MaxEntries));
     }
 
     /// <summary>Strip one redundant wrapper folder: a tree whose root holds exactly one entry, a directory,
@@ -210,32 +220,44 @@ public sealed class ModImporter
         return full;
     }
 
-    /// <summary>Stage the source into the library under the disabled prefix, refusing a name already claimed.
-    /// <paramref name="keyOverride"/> names the mod when the source folder's own name doesn't (an unwrapped
-    /// archive).</summary>
-    private ImportOutcome Commit(string srcDir, IReadOnlyList<string> skipped, string? keyOverride = null)
+    /// <summary>Stage the source into the library under the disabled prefix, or in place of the one mod
+    /// already holding its name when <paramref name="replace"/> asks for it. <paramref name="keyOverride"/>
+    /// names the mod when the source folder's own name doesn't (an unwrapped archive).</summary>
+    private ImportOutcome Commit(string srcDir, IReadOnlyList<string> skipped, string? keyOverride, bool replace)
     {
         string key = SanitizeKey(keyOverride ?? Path.GetFileName(srcDir.TrimEnd(Path.DirectorySeparatorChar)));
         if (key.Length == 0)
-            return Reject(key, new[] { "that mod's folder has no usable name." }, skipped);
+            return Reject(key, new[] { CoreStrings.ImportNoUsableName }, skipped);
 
         var taken = _library.FoldersFor(key);
-        if (taken.Count > 0)
+        if (taken.Count > 1)
             return Reject(key, new[]
             {
-                $"'{key}' is already in your library. Delete it first if you're replacing it.",
+                CoreStrings.ImportNameInLibraryMany(key, taken.Count),
             }, skipped);
+        if (taken.Count == 1 && !replace)
+            return Reject(key, new[] { CoreStrings.ImportNameTaken(key) }, skipped) with { NameTaken = true };
 
-        string destName = ModLibrary.FolderNameFor(key, enabled: false);
+        // A replace keeps the old mod's on/off state; a new mod lands off.
+        bool enabled = taken.Count == 1 && !ModLibrary.IsDisabled(Path.GetFileName(taken[0]));
+        string destName = ModLibrary.FolderNameFor(key, enabled);
         string dest;
-        try { dest = LibrarySwap.Commit(_modsDir, srcDir, destName); }
+        try
+        {
+            dest = taken.Count == 1
+                ? LibrarySwap.Replace(_modsDir, srcDir, taken[0], destName)
+                : LibrarySwap.Commit(_modsDir, srcDir, destName);
+        }
         catch (InvalidOperationException e) { return Reject(key, new[] { e.Message }, skipped); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             return Reject(key, new[] { e.Message + Apply.GameBusy.SteerFor(e) }, skipped);
         }
 
-        return new ImportOutcome(true, key, Array.Empty<string>(), ModLibrary.FromFolder(key, dest), skipped);
+        return new ImportOutcome(true, key, Array.Empty<string>(), ModLibrary.FromFolder(key, dest), skipped)
+        {
+            Replaced = taken.Count == 1,
+        };
     }
 
     private static ImportOutcome Reject(string key, IReadOnlyList<string> issues,

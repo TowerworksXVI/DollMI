@@ -35,6 +35,9 @@ public sealed class LibraryEntry
     /// <summary>Absolute path to a preview image, or "" if the mod shipped none.</summary>
     public string Preview { get; set; } = "";
 
+    /// <summary>The mod's sidecar says it needs the game's GPU skinning on.</summary>
+    public bool RequiresGpuSkinning { get; set; }
+
     /// <summary>The mod's folder in the host's mods tree — the name of which carries its on/off state.</summary>
     public string ModDir { get; set; } = "";
 

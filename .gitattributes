@@ -1,0 +1,4 @@
+# String catalogs carry embedded newlines inside values, and the generated accessors are written LF by
+# tools/GenStrings; both stay LF on every checkout so a value never gains a carriage return.
+*.resx text eol=lf
+src/**/Text/*.cs text eol=lf
